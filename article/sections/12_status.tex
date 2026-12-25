@@ -1,0 +1,33 @@
+\section{Status}\label{sec:status}
+
+\subsection{What MathDB verified}
+
+MathDB builds a submission itself, against its own module. It refused v1.0.0 because of its metaprogramming and its definitions declared \code{partial}, as our repository records \cite{XuPort}. \Rm{} The page of the problem records two runs of the verifier. The first, on v1.1.0, failed because three files enabled \code{autoImplicit}. For v1.1.1 (commit \code{7f684fc5}), on 25~December 2026, the verifier reported ``Lean verified'': all five stages (interface, kernel, replay, dependencies, axioms) passed, with the remark that the kernel checked the frozen target and that the axiom audit passed \cite{MathDB}. The verdict is about the formal statement of Section~\ref{sec:mathdb}. In the copy of the page that we used, the problem has the status of a claimed solution.
+
+\subsection{What is checked by machine, and what is not}
+
+Lean's kernel has checked two theorems, both with the three standard axioms only.
+\begin{itemize}
+\item \emph{Elliptic curves over number fields:} MathDB's formal statement, in our build and in MathDB's.
+\item \emph{Abelian varieties over number fields:} OpenAI's formal statement \leandecl{SAV.main}, in our build. Its local conditions have coefficients in $A(\Kvbar)$, as in the classical definition \eqref{eq:sha}. MathDB's verdict does not cover this statement.
+\end{itemize}
+
+The following is not checked by machine.
+\begin{itemize}
+\item \emph{That the formal definitions express the classical notions.} This is a matter of reading. We read the definitions quoted in Section~\ref{sec:statements}, and the bridge gives partial confirmation, since it connects two independently written definitions of $\Sha$. The equality of MathDB's group with the classical one is a theorem in the literature, not a formalized one (Section~\ref{sec:mathdb}); for the classical formulation one can use \leandecl{SAV.main} directly.
+\item \emph{The manuscript.} We describe the manuscript and do not judge it. The formal proof follows its own route in many details (Section~\ref{sec:oailean}), so it does not show that each step of the manuscript is correct as written. The corollaries in Section~\ref{sec:conclusion} are paper claims. \Ls{} OpenAI's library proves one of them, Corollary~1.8 on Selmer groups (\leandecl{SAV.cor10}); it is not part of our port.
+\end{itemize}
+
+We did not audit OpenAI's library beyond building it. The formal claim rests on the kernel, the definitions, and the reader's comparison of the final statement with the classical one.
+
+\subsection{Limits of the result}
+
+The theorem is qualitative. It gives no bound for $\#\Sha(A/K)$ and no algorithm with an a priori running time: with finiteness known, repeated descent together with a search for points does terminate, but nothing says in advance when. The Birch--Swinnerton-Dyer formula over number fields is not a consequence.
+
+\subsection{How to check it}
+
+The repository \cite{XuPort} pins all versions. With Git, curl and the Lean version manager installed, the commands are \code{lake exe cache get} and then \code{./scripts/verify.sh}, in the root directory. The script fetches MathDB's module at a fixed commit and compares its hash with the one MathDB publishes. It then builds the submission against it, prints the axioms, and fails if any axiom other than the three standard ones appears, or if the control with \code{sorry} is not detected. A reader who wants to verify the \emph{statement} needs to read only MathDB's module; the parts that matter are quoted in Section~\ref{sec:mathdb}.
+
+\subsection{Authorship}
+
+The mathematics and the formal proof of \leandecl{SAV.main} are OpenAI's \cite{OAISha,OAILean}. In MathDB's module, as its comments record, the general definition of $\Sha$ for a Galois module is taken from a contribution to Mathlib by Edison Xie and David Kurniadi Angdinata, and the restriction maps of Galois groups from one by Thomas Browning; the definition for a Weierstrass curve stands under the notice of the Formal Conjectures authors. The bridge adapts parts of OpenAI's library, as Section~\ref{sec:bridge} says. Our contribution is the rest of the bridge, the transfer of Section~\ref{sec:port}, and this exposition. We claim no new mathematical solution.

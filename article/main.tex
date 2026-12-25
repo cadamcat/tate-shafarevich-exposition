@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.85in,bottom=0.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+
+\emergencystretch=2em
+\setlist{topsep=3pt,itemsep=2pt,parsep=1pt}
+\captionsetup{font=small,labelfont=bf}
+
+% Typography
+\setmainfont[
+  BoldFont=STIXTwoText-Bold.otf,
+  ItalicFont=STIXTwoText-Italic.otf,
+  BoldItalicFont=STIXTwoText-BoldItalic.otf
+]{STIXTwoText-Regular.otf}
+\setmathfont{STIXTwoMath-Regular.otf}
+\setmonofont[
+  Scale=0.80,
+  BoldFont=DejaVuSansMono-Bold.ttf,
+  ItalicFont=DejaVuSansMono-Oblique.ttf
+]{DejaVuSansMono.ttf}
+
+% Symbols of the quoted Lean code that the monospaced font lacks
+\newfontfamily\leanmathfallback[Scale=0.84]{STIXTwoMath-Regular.otf}
+\XeTeXinterchartokenstate=1
+\newXeTeXintercharclass\LeanFallbackClass
+\XeTeXcharclass"1D7D9=\LeanFallbackClass
+\XeTeXcharclass"1D4DE=\LeanFallbackClass
+\XeTeXcharclass"2293=\LeanFallbackClass
+\XeTeXcharclass"2A05=\LeanFallbackClass
+\XeTeXcharclass"29F8=\LeanFallbackClass
+\XeTeXinterchartoks 0 \LeanFallbackClass = {\begingroup\leanmathfallback}
+\XeTeXinterchartoks 4095 \LeanFallbackClass = {\begingroup\leanmathfallback}
+\XeTeXinterchartoks \LeanFallbackClass 0 = {\endgroup}
+\XeTeXinterchartoks \LeanFallbackClass 4095 = {\endgroup}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.15em}{0.4em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Finiteness of Tate--Shafarevich groups}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Citations of the manuscript: first argument printed, second (line range of the text version) not printed
+\providecommand{\sourcepath}[1]{}
+\newcommand{\mscite}[2]{[M:~#1]\sourcepath{ (#2)}}
+
+% Labels for statements that depart from the default of their section (Section 1.3)
+\newcommand{\ep}[1]{{\small(\emph{#1})}}
+\newcommand{\Pc}{\ep{Paper claim}}
+\newcommand{\Ls}{\ep{Stated in the Lean source}}
+\newcommand{\Rm}{\ep{Reported by MathDB}}
+\newcommand{\Ip}{\ep{Interpretation}}
+
+% Code: breakable monospace; \leandecl marks a declaration name (checked by script)
+\ExplSyntaxOn
+\tl_new:N \l_expo_code_tl
+\cs_new_protected:Npn \expo_code_render:n #1
+  {
+    \group_begin:
+    \ttfamily
+    \cs_set:Npn \_ {\textunderscore\allowbreak}
+    \tl_set:Nn \l_expo_code_tl {#1}
+    \tl_replace_all:Nnn \l_expo_code_tl {.} {.\allowbreak}
+    \tl_replace_all:Nnn \l_expo_code_tl {/} {/\allowbreak}
+    \tl_use:N \l_expo_code_tl
+    \group_end:
+  }
+\newcommand{\code}[1]{\texorpdfstring{\expo_code_render:n{#1}}{#1}}
+\newcommand{\leandecl}[1]{\texorpdfstring{\expo_code_render:n{#1}}{#1}}
+\ExplSyntaxOff
+
+% Verbatim Lean excerpts, copied by script into generated/
+\newcommand{\LeanSnippet}[2]{%
+  \par\vspace{0.7em}\noindent%
+  \begin{minipage}{\linewidth}%
+  \VerbatimInput[
+    breaklines=true,
+    breakanywhere=true,
+    baselinestretch=0.92,
+    fontsize=\footnotesize,
+    frame=single,
+    framerule=0.4pt,
+    rulecolor=\color{black!35},
+    framesep=4pt,
+    label={\textcolor{black}{\footnotesize\normalfont #2}},
+    formatcom=\color{black},
+    labelposition=topline
+  ]{generated/#1}%
+  \end{minipage}\par\vspace{0.15em}%
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\QQ}{{\mathbb{Q}}}
+\newcommand{\ZZ}{{\mathbb{Z}}}
+\newcommand{\RR}{{\mathbb{R}}}
+\newcommand{\FF}{{\mathbb{F}}}
+\newcommand{\OO}{{\mathcal{O}}}
+\newcommand{\Kbar}{{\overline{K}}}
+\newcommand{\Kvbar}{{\overline{K_v}}}
+\newcommand{\Sha}{{\mathord{\text{\normalfont Ш}}}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\EE}{{\mathbb{E}}}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Br}{Br}
+
+\title{\Large\bfseries Finiteness of Tate--Shafarevich groups\\[0.3em]
+\large\normalfont OpenAI's proof for abelian varieties, its Lean formalization, and the checked statement for elliptic curves over number fields}
+\author{Yao Xu}
+\date{Version 1.0, 25 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The Tate--Shafarevich group $\Sha(A/K)$ of an abelian variety $A$ over a number field $K$ classifies the torsors of $A$ that have a point over every completion of $K$. Shafarevich and Tate conjectured that it is always finite. A manuscript of OpenAI dated 19~December 2026 claims a proof for every abelian variety over every number field, and OpenAI published a Lean formalization with it. This article explains the idea and the architecture of the proof, states which results it imports, and sets out precisely what has been checked by machine. The second part describes our own work: a bridge from OpenAI's formal theorem, which concerns abelian varieties given as group schemes, to the formal statement of MathDB problem 355259, which concerns Weierstrass elliptic curves; and the transfer of OpenAI's formal proof to the Lean and Mathlib versions, and to the source rules, of MathDB's verifier. MathDB's automatic verifier accepted the result on 25~December 2026. The mathematics and the formal proof of the main theorem are OpenAI's. The bridge reuses parts of OpenAI's own comparison of its theorem with Mathlib's cohomology and extends it to Weierstrass curves over number fields in any universe; this extension, the transfer and this exposition are our part.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+{\small\setlength{\parskip}{0pt}\titlespacing*{\section}{0pt}{0.6em}{0.3em}%
+\makeatletter
+\renewcommand*\l@section[2]{\noindent\hbox to\linewidth{\@dottedhack{#1}\hfill #2}\par}
+\def\@dottedhack#1{\let\numberline\tocnum #1}
+\def\tocnum#1{\hbox to 1.8em{#1\hfil}}
+\makeatother
+\tableofcontents}
+
+\input{sections/01_idea}
+\input{sections/02_background}
+\input{sections/03_outline}
+\input{sections/04_points}
+\input{sections/05_packing}
+\input{sections/06_square}
+\input{sections/07_lower_bound}
+\input{sections/08_conclusion}
+\input{sections/09_statements}
+\input{sections/10_bridge}
+\input{sections/11_port}
+\input{sections/12_status}
+
+{\footnotesize
+\makeatletter\renewcommand\@openbib@code{\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}\makeatother
+\bibliographystyle{amsplain}
+\bibliography{refs}
+}
+
+\vspace{1.2em}
+\noindent\textit{Prepared with the assistance of AI.}
+
+\end{document}

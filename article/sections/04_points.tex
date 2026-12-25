@@ -1,0 +1,58 @@
+\section{Points with two prescribed reductions}\label{sec:points}
+
+\subsection{What is needed}
+
+Let $T$ be a torsor of $A$ with points over all completions of $k$. Fix a local point $s$ of $T$ at each place above $p$, and an element $\tau\in A[D]$. The point $z$ to be constructed on $T$ is defined over some number field; its conjugates can be reduced modulo $p$ and compared with $s$. A \emph{switch} is a point $z$ such that a share of at least $f$ of its conjugates reduce to $s$, and a share of at least $f$ reduce to $s+\tau$; the shares are counted for every embedding of a fixed base field that contains the $D$-torsion \mscite{Definition 2.2, p.~17}{868-876}. The other conjugates may reduce anywhere.
+
+\begin{proposition}[Points on torsors, abridged]\label{prop:points}
+Let $l=\lceil P^{300}\rceil$ and $f=P^{-2/5}$, and let the coordinates on $T$ be based at an origin $t$ whose conjugates differ from it by $M$-torsion. For $M$ large:
+\begin{enumerate}[label=(\arabic*)]
+\item there is a point $z$ on $T$ with $\hat h(z-t)\ll P/D^2$ that reduces to $s$ plus an element of $A[D]$ with probability at least $1-P^{-200}$;
+\item if $\per(T)>C\,D^{2g}\,l^{\,g}$ for a suitable constant $C$, then for every $\tau\in A[D]$ there is a switch $z$ with $\hat h(z-t)\ll 1+P f^{1+1/g}$.
+\end{enumerate}
+In both cases the logarithm of the degree of the field of $z$, and its ramification, are bounded by explicit powers of $P$. \emph{\mscite{Proposition 2.4, p.~18}{899-925}}
+\end{proposition}
+
+Part (1) needs no hypothesis on the period and gives the points $a_i$ of Section~\ref{sec:cube}. Part (2) gives the points $H_{e,\tau}$. By \eqref{eq:period} its hypothesis holds for all $T_e$ with room to spare: $\log\per(T_e)$ is about $P^{102}$, and the logarithm of the threshold is $O(\log P)$ \mscite{p.~38, with Proposition 2.4}{1976-1987}.
+
+The height bound is the decisive number. Conditioning on an event of probability $f$ can multiply an average error by $1/f$. With $f=P^{-2/5}$ the quotient is
+\[
+\frac{P f^{1+1/g}}{f}=P f^{1/g}=P^{1-2/(5g)}=o(P),
+\]
+which is still small compared with the depth $\log p=P$ at which reductions can be compared \mscite{p.~6, with Proposition 2.4}{286-292}.
+
+\begin{example}[Two marks and one Galois orbit]
+The manuscript illustrates the construction on the projective line. Take $G(x)=(x^2-9)^2-50$. Modulo $5$ it becomes $(x-2)^2(x-3)^2$, so two of its four roots reduce to $2$ and two reduce to $3$. Over $\QQ$ the four roots are conjugate, because $9+5\sqrt2$ has norm $31$, which is not a square. Their product is $31$, and each has absolute logarithmic height $(\log 31)/4$. So one polynomial with small coefficients gives one Galois orbit of small height that meets both prescribed residue classes. \mscite{Example 2.1, pp.~16--17}{811-846}
+\end{example}
+
+\subsection{Where the large period is used}\label{sec:period}
+
+On $T$ the point is cut out by $g$ sections of a line bundle, given in coordinates by forms of degree $l$. They must do three things at once.
+
+\emph{At $p$}, their common zeros must include many points reducing to $s$ and many reducing to $s+\tau$. About $fl^g$ of the roughly $l^g$ common zeros have to reduce to each mark. The proof imposes vanishing of order about $f^{1/g}l$ at the marks, and this costs an index of size $P\,(f^{1/g}l)^{g+1}$ in the lattice of sections. Divided by the number $l^g$ of sections and by $l$, this is the term $Pf^{1+1/g}$ in the height bound \mscite{p.~10, with Proposition 2.24}{498-507}.
+
+\emph{At a second prime}, Frobenius must permute all common zeros in a single cycle, so that they form one Galois orbit and every conjugacy statement is about one point \mscite{Lemma 2.14, p.~32}{1633-1636}.
+
+\emph{At infinity}, the coefficients must be small, because they bound the height. The Chinese remainder theorem provides sections with the right local behaviour, but with large coefficients. To make them small one subtracts elements of the lattice of sections that do not disturb the local conditions, and for this the lattice must have a spanning set of small vectors. Here the period enters.
+
+Minkowski's theorem gives one small vector, a section $s_0$. Its conjugates over the field $k(\tau)$ are equally small. If they have no common zero on $T$, they generate enough sections. If they had a common zero, the following result would apply.
+
+\begin{proposition}\label{prop:index}
+Let $T$ be a torsor of a geometrically simple abelian variety of dimension $g$ over a number field, let $H$ be a very ample line bundle on $T$ over the algebraic closure, of degree $h=(H^g)$, and let a proper nonempty closed subset of $T$, defined over the ground field, be cut out by sections of $H^r$. If the subset has a geometric component of dimension $a$, then it contains a closed point of degree at most $\binom{g-1}{a}\,h\,r^g$. In particular this number bounds the period of $T$. \emph{\mscite{Proposition 2.6, p.~19}{949-958}}
+\end{proposition}
+
+In dimension one this is clear: a finite Galois-stable set of $d$ points bounds the period by $d$. In higher dimension the common zero set can have positive dimension. The manuscript projects the conormal variety of a component to the space of invariant differentials of $A$; since $A$ is simple this projection is onto, and a general rational fibre is a finite set of bounded degree \mscite{p.~10, with Proposition 2.6}{476-490}. For the conjugates of $s_0$ the bound over $k(\tau)$ is $O(l^g)$, so the period over $k$ would be $O(D^{2g}l^g)$, a fixed power of $P$. This contradicts the hypothesis on the period. Hence the conjugates have no common zero, and the small spanning set exists \mscite{Lemma 2.16, p.~34}{1740-1759}.
+
+\Ip{} This is the step that uses the large order of the class. For a torsor of small period the construction does not apply; small orders are left to finite descent.
+
+\subsection{From two reductions to a translation}\label{sec:translation}
+
+All points $a_i$ and all switches $H_{e,\tau}$ are put into one finite Galois extension $K/\QQ$ \mscite{Proposition 2.24, p.~40}{2056-2085}. Fix $e\neq0$ and $\tau$, and choose embeddings $u_0,u_1\colon K\to\overline{\QQ}_p$ at which $H=H_{e,\tau}$ reduces to $s_e$ and to $s_e+\tau$ respectively. Let $\sigma\in\Gal(K/k)$, and let $v$ be the place given by $u_\ell\sigma$. The points $a=\sum e_ia_i$ and $\sigma^{-1}H$ both lie on $T_e$, since $\sigma$ fixes $k$. Their difference is a point of $A$, and at $v$ it reduces to
+\[
+q_v(e)-\sigma^{-1}(\ell\tau),\qquad \ell\in\{0,1\}.
+\]
+Here and below, $u_\ell$ and $v$ are places at which all the reductions of the $a_i$ succeed. Subtract $b$ times this difference from the reading \eqref{eq:reading}. The unknown term $b\,q_v(e)$ is then replaced, after applying $\sigma$, by $\ell b\tau$. The term $q_v(x)$ is treated in the same way, with the points $a_i$ at both embeddings, and $z$ is subtracted. What remains is
+\begin{equation}\label{eq:shift}
+q_{u_0}(x)\quad\text{for }\ell=0,\qquad\qquad q_{u_1}(x)+b\tau\quad\text{for }\ell=1
+\end{equation}
+\mscite{p.~10, with Definition 2.21}{508-530}, \mscite{Equation (2.3), p.~40}{2060-2068}. The two rows differ by the translation $b\tau$, with $\tau$ chosen in advance and independent of the unknown $q_v(e)$. \Ip{} So the difference $e$, which the labels may hide at many places, has been turned into a translation that is known in advance.

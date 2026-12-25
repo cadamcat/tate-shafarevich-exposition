@@ -1,0 +1,97 @@
+\section{The formal statements}\label{sec:statements}
+
+From here on the subject is formal: which sentences have been proved in Lean, and how they relate to \eqref{eq:sha}. The displayed Lean code is copied from the sources by a script; a line with \code{[…]} marks omitted lines.
+
+\subsection{MathDB's statement}\label{sec:mathdb}
+
+MathDB fixes, for each problem with a formal version, a Lean module that a submission may not change. For problem 355259 it ends as follows.
+
+\LeanSnippet{mathdb_target.lean}{MathDB, module FtpEvalBench.Sun\_TateShafarevich}
+
+In words: \emph{for every number field $K$, in any universe $u$, and every Weierstrass curve $W$ over $K$ with nonzero discriminant, the group $\Sha(W/K)$ is finite.} The group is defined in the same module, in two steps.
+
+\LeanSnippet{mathdb_sha.lean}{MathDB, the two definitions of the Tate--Shafarevich group}
+
+Written out, this says the following. Let $W(\Kbar)$ be the group of points of $W$ over the algebraic closure, with the discrete topology and the action of $G_K=\Gal(\Kbar/K)$. Let $H^1_{\mathrm{cont}}(G_K,W(\Kbar))$ be the first continuous cohomology group as Mathlib defines it. For every field extension $K\to K_v$, the module chooses an extension of this map to the algebraic closures, and so a homomorphism $G_{K_v}\to G_K$. Then
+\begin{equation}\label{eq:mathdb}
+\Sha_{\mathrm{MathDB}}(W)=\bigcap_{v}\ker\Bigl(H^1_{\mathrm{cont}}(G_K,W(\Kbar))\to H^1_{\mathrm{cont}}(G_{K_v},W(\Kbar))\Bigr),
+\end{equation}
+where $v$ runs over all infinite places and all nonzero prime ideals of $\OO_K$, and $K_v$ is the completion. Finite places are handled by one of the two terms joined by $\sqcap$, infinite places by the other.
+
+One detail differs from \eqref{eq:sha}. On the right of \eqref{eq:mathdb} the coefficients are still the points over $\Kbar$, not over $\Kvbar$. The comments in MathDB's module say so, and state that both versions give the same group by Greenberg's approximation theorem, with reference to \cite[Remark~I.3.10]{MilneADT}, \cite{Greenberg}. A class that is trivial with coefficients in $W(\Kbar)$ is trivial with coefficients in $W(\Kvbar)$; so
+\[
+\Sha_{\mathrm{MathDB}}(W)\subseteq\Sha(W/K)
+\]
+holds for a trivial reason, and equality needs the approximation theorem. That theorem is not formalized in the module. This matters in Section~\ref{sec:bridge}: we need the inclusion only.
+
+\subsection{OpenAI's statement}\label{sec:oaistatement}
+
+OpenAI's main theorem uses its own definitions, collected in the namespace \code{SAV}. An abelian variety over a field $k$ is a proper, geometrically integral group scheme.
+
+\LeanSnippet{oai_abvar.lean}{OpenAI, ShaAV/Statement/AbVar.lean}
+
+The points of $A$ over a $k$-algebra $R$ are the morphisms $\Spec R\to A$ over $k$. The first cohomology group is defined directly by locally constant crossed homomorphisms $z(\sigma\tau)=z(\sigma)+\sigma z(\tau)$ modulo coboundaries $\sigma P-P$. The Tate--Shafarevich group is the kernel of the localization map, and its target has coefficients in $A(\Kvbar)$. So this is \eqref{eq:sha} as it stands.
+
+\LeanSnippet{oai_sha.lean}{OpenAI, ShaAV/Statement/Finiteness.lean}
+
+The main theorem is \leandecl{SAV.main}, whose type \leandecl{SAV.Theorem1\_2} is the last definition above: \emph{for every number field $k$ in the lowest universe and every abelian variety $A$ over $k$, the group $\Sha(A/k)$ is finite}. (The numbering in the Lean names, here and in \leandecl{SAV.Corollary1\_10}, differs from the numbering in the manuscript, where the statements are Theorem~1.1 and Corollary~1.8.)
+
+OpenAI also provides \emph{comparator statements}. These are short files that depend on Mathlib only and state a result in Mathlib's terms, with \code{sorry} in place of the proof, so that a reader or a tool can compare them with the theorem that the library proves. Over number fields there are two on finiteness of $\Sha$: \leandecl{SAV.AbVar.finite\_tateShafarevich} for abelian varieties, and \leandecl{WeierstrassCurve.Affine.Rat.finite\_tateShafarevich} for elliptic curves over $\QQ$. (A further one concerns global function fields.) Both use Mathlib's continuous cohomology with coefficients in the points over $\Kbar$, as MathDB does. \Ls{} OpenAI's library proves both. For abelian varieties it derives the comparator statement from \leandecl{SAV.main}: it maps Mathlib's version of $\Sha$, with local coefficients in $A(\Kbar)$, injectively into its own, with local coefficients in $A(\Kvbar)$. So the comparison of the two versions of cohomology and of the local coefficients was already formalized, for abelian varieties over number fields in the lowest universe. Neither statement covers elliptic curves over a general number field in Weierstrass form.
+
+\Ls{} According to OpenAI's scope document, the Lean development also proves that for each prime $p$ the $p$-primary Selmer corank equals the Mordell--Weil rank. In the sources this is part of \leandecl{SAV.cor10}, whose type \leandecl{SAV.Corollary1\_10} is the statement of Corollary~1.8, with the maximal divisible subgroup of the Selmer group and the Galois action on its rational Tate module.
+
+\subsection{Comparison}\label{sec:comparison}
+
+Table~\ref{tab:compare} compares the two statements, and Section~\ref{sec:bridge} explains the last column. In the rows on $H^1$, restriction and local coefficients the bridge follows OpenAI's own comparison.
+
+\begin{table}[ht]
+\centering\small
+\caption{MathDB's statement and OpenAI's theorem.}\label{tab:compare}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.125\linewidth}>{\raggedright\arraybackslash}p{0.255\linewidth}>{\raggedright\arraybackslash}p{0.265\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & MathDB & OpenAI & How the bridge connects them\\
+\midrule
+Number field & any universe $u$ & \code{Type}, the lowest universe & every number field is isomorphic to one in \code{Type}\\
+Object & Weierstrass equation with nonzero discriminant & proper, geometrically integral group scheme & projective Weierstrass group scheme\\
+Points over $\Kbar$ & affine nonsingular points and the point at infinity & morphisms from $\Spec\Kbar$ & Galois-equivariant isomorphism of groups\\
+$H^1$ & Mathlib's continuous cohomology of a topological representation & locally constant crossed homomorphisms modulo coboundaries & a class is represented by a crossed homomorphism\\
+Places & two intersections, over infinite places and over nonzero primes & one type \code{Place} with two constructors & the place of $K$ below a place of the isomorphic field\\
+Completions & Mathlib's & Mathlib's & a map between the completions\\
+Restriction & one chosen embedding $\Kbar\to\Kvbar$ & another chosen embedding & the embeddings differ by an element of $G_K$\\
+Local coefficients & $W(\Kbar)$ & $A(\Kvbar)$ & only the trivial inclusion is needed\\
+Conclusion & finiteness for elliptic curves & finiteness for abelian varieties & an injective map\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{How the Lean proof is organized}\label{sec:oailean}
+
+The proof of \leandecl{SAV.main} follows the plan of the manuscript. Table~\ref{tab:leanmap} matches the main steps with declarations in OpenAI's sources. The two halves of the contradiction \eqref{eq:contradiction} appear in this form (\code{digitV} is $\delta_e$, \code{IsEdgeV e} says that $e$ is an admissible nonzero difference, and \code{u.P}, \code{u.Y} are parameters):
+
+\LeanSnippet{oai_collision.lean}{OpenAI, ShaAV/SF/Edge/Interface.lean, a field of the class EdgeCollisionV}
+\LeanSnippet{oai_detection.lean}{OpenAI, ShaAV/SF/Assembly/Detection.lean (proof omitted)}
+
+\begin{table}[ht]
+\centering\small
+\caption{Main steps of the manuscript and declarations in OpenAI's sources. Names without prefix are in the namespace \code{OAI.NumberTheory.ShaFiniteness}. The matching is ours. \Ip}\label{tab:leanmap}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Manuscript & Lean\\
+\midrule
+Reduction to simple abelian varieties (Lemma 1.3) & \leandecl{SAV.NoSimpleBad}, \leandecl{SAV.NoBad}\\
+Points with prescribed reductions (Proposition 2.4) & \leandecl{SAV.Approximation}, proved by \leandecl{SAV.stageTwo}\\
+Packing theorem (Theorem 4.4), in a coarser form & \leandecl{Thermal.Packing}, proved by \leandecl{Thermal.packing}\\
+Existence of the arithmetic square (Theorem 7.2) & \leandecl{InitialTheory}\\
+Mean filtration (Theorem 21.3) & \leandecl{TensorModel}, \leandecl{Tensorization}\\
+Increment $\delta_e$ (Definition 23.1) & \leandecl{TensorModel.digitV}\\
+Upper bound for one $e$ (Theorem 22.2) & \leandecl{EdgeCollisionV}, proved by \leandecl{edgeCollisionV}\\
+Lower bound for every $e$ (Theorem 29.1) & \leandecl{Assembly.detectionV}\\
+Contradiction & \leandecl{Assembly.contradictionV}\\
+Exclusion of unbounded periods (Section 30) & \leandecl{SAV.Bridge.bounded}, \leandecl{SAV.Bridge.noSimpleBad}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The formal proof is not a transcription. For instance, its parameters differ: the lower bound is $1/(Y^{20}P)$ with a slowly growing $Y$, where the manuscript has $c_{A,k}/P$, and the frequency is $f=X^{60}/P$ with $X$ the range of the digit, where the manuscript has $P^{-2/5}$. The conclusion is the same, since $Y^{20}$ is far smaller than $P^3$. The packing theorem is also stated differently: \leandecl{Thermal.Packing} assumes $P^{95}\le\log N\le P^{105}$ and gives a pair at distance at most $P^{-6}$, without the constant $(2+10/P)H/\log N$ of Theorem~4.4. It is closer to the manuscript's bound for subgaussian scores \mscite{Example 4.5, p.~53}{2755-2760}.
+
+A formal proof also cannot cite. In \leandecl{SAV.main} there is no hypothesis that stands for an imported result, and the axioms used are the three standard ones (Section~\ref{sec:checks}). So whatever the Lean proof uses of the results in Table~\ref{tab:imports} is proved inside it. For the zeros of Dedekind zeta functions the route is not the one a reader of the manuscript would expect. The Lean modules in which OpenAI proves the theorem of \cite{OAIErh} are not among the files that the proof imports; only auxiliary files of that development are. The imported files do contain a conditional statement, \leandecl{OAI.NumberTheory.RankCircuits.DES.Shadow.line}. From a system of inequalities, bundled as a hypothesis, it derives that all zeros of the completed zeta functions of $\QQ$ and of a Galois number field have real part $1/2$. We did not trace how this hypothesis is supplied in the main proof.

@@ -1,0 +1,110 @@
+[
+  {
+    "file": "mathdb_target.lean",
+    "tree": "mathdb",
+    "path": "mathdb-355259-Sun_TateShafarevich.lean",
+    "lines": [
+      [
+        337,
+        340
+      ]
+    ],
+    "sha256": "84566f3d8dfe5f04156e29473c46f199c5ef25e3576bd1361739af9d7f6e720d"
+  },
+  {
+    "file": "mathdb_sha.lean",
+    "tree": "mathdb",
+    "path": "mathdb-355259-Sun_TateShafarevich.lean",
+    "lines": [
+      [
+        205,
+        208
+      ],
+      [
+        326,
+        331
+      ]
+    ],
+    "sha256": "170577fc0361acb8e807c9bebb1420f32a48b73670a4e9f0384818bf9e884766"
+  },
+  {
+    "file": "oai_abvar.lean",
+    "tree": "lean",
+    "path": "lean/OAI/NumberTheory/ShaAV/Statement/AbVar.lean",
+    "lines": [
+      [
+        25,
+        30
+      ]
+    ],
+    "sha256": "370e17b91566a296c3fd42d71a4f6d7f8543357f4512771a2e389bda4f2be1d7"
+  },
+  {
+    "file": "oai_sha.lean",
+    "tree": "lean",
+    "path": "lean/OAI/NumberTheory/ShaAV/Statement/Finiteness.lean",
+    "lines": [
+      [
+        25,
+        30
+      ],
+      [
+        34,
+        35
+      ]
+    ],
+    "sha256": "d0b58e6fa900d923875503d5246dfeaba9c3799e8594cc362174db56228f76ed"
+  },
+  {
+    "file": "oai_collision.lean",
+    "tree": "lean",
+    "path": "lean/OAI/NumberTheory/ShaAV/SF/Edge/Interface.lean",
+    "lines": [
+      [
+        28,
+        30
+      ]
+    ],
+    "sha256": "67d489b8aa3b41a211c92e7b39b3c7e155eb876548a3fe51166a0494e23016a0"
+  },
+  {
+    "file": "oai_detection.lean",
+    "tree": "lean",
+    "path": "lean/OAI/NumberTheory/ShaAV/SF/Assembly/Detection.lean",
+    "lines": [
+      [
+        49,
+        51
+      ]
+    ],
+    "sha256": "e57df2bf36ac53dc2e3e6ff992578864ee8a9631478e3a45defcd40df901d596"
+  },
+  {
+    "file": "bridge_local.lean",
+    "tree": "release",
+    "path": "ShaBridge/Galois.lean",
+    "lines": [
+      [
+        109,
+        116
+      ]
+    ],
+    "sha256": "9b070a70a0c6b62300ac5dded9551d7535f38bdb1f137d3c6e5b9be7a13f7212"
+  },
+  {
+    "file": "bridge_main.lean",
+    "tree": "release",
+    "path": "ShaBridge/Main.lean",
+    "lines": [
+      [
+        169,
+        171
+      ],
+      [
+        175,
+        180
+      ]
+    ],
+    "sha256": "b62fc833473710d6cb01ae6af97387d6ba16ebf3042f936cecad2a656dec324a"
+  }
+]

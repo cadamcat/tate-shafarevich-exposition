@@ -1,0 +1,56 @@
+\section{The transfer to MathDB's environment}\label{sec:port}
+
+A bridge is of no use to MathDB's verifier unless everything below it compiles there too. The verifier uses Lean 4.33.1 and Mathlib v4.33.1, does not accept certain constructions in source files, and builds a submission together with all files it imports. OpenAI's library is written for Lean 4.34.1 and a later Mathlib, and proves many steps with its own tactics. The numbers in this section are those of our repository's documentation \cite{XuPort}.
+
+\subsection{What was moved}
+
+The bridge imports 5,608 modules of OpenAI's library, at commit \code{25d68c07}. Of these, 2,873 were changed, and one small module was added. Every changed file says so in its first lines. Together with Mathlib and MathDB's module the build has 14,553 jobs.
+
+\subsection{First step: Lean 4.33.1}\label{sec:backport}
+
+Release v1.0.0 moves the library to the older versions. Most changes undo renamings: about 1,600 uses of lemmas of the Lean core library that have other names in Lean 4.34, and Mathlib names and module paths that changed after v4.33.1. A few proofs were adapted to differences in Mathlib's interfaces and in elaboration. Eleven \code{opaque} constants, which MathDB does not accept, became irreducible definitions with the same names and types.
+
+No theorem statement changes, with one exception. Five internal lemmas in the part of the library on zeta functions now carry the hypothesis that $K$ is a number field, which Lean 4.33.1 cannot omit there. One abbreviation of OpenAI's was removed in favour of Mathlib's identical definition.
+
+\subsection{Second step: no metaprogramming}\label{sec:meta}
+
+MathDB refused v1.0.0. A Lean file can define new syntax and new tactics, and can run programs while it is compiled. MathDB does not accept this in any file that a submission imports, and it does not accept functions declared \code{partial}. OpenAI's library uses both: it proves many steps with decision procedures of its own. In v1.0.0, 138 of the imported files contain such code, with 76 custom keywords, and 68 files contain 142 definitions declared \code{partial}.
+
+Release v1.1.0 removes all of it. A tactic is a program that produces a proof, and the kernel checks the proof, not the program. So each use of a custom tactic can be replaced by the proof it produced, written as a script of standard Lean and Mathlib tactics or as an explicit term. There were about 25,000 such uses. The most frequent tactics were \code{legal} with about 5,700 uses, \code{standardize} with 4,100, \code{trop} with 3,200 and \code{cash} with 2,400. After the replacement, the tactics, their syntax and the programs behind them were deleted. This changed 2,463 files against v1.0.0 and left more than 80 modules empty. What remains are 346 plain \code{notation} declarations in 187 files, which only abbreviate terms.
+
+The price is size. The Lean files grew from about 28~MB to about 660~MB, and the largest has 8.4~MB. (The repository's README gives the space on disk, 38~MB and about 640~MB.) A full build took about 50 minutes with six parallel processes, and single files need up to about 8~GB of memory.
+
+Release v1.1.1 differs from v1.1.0 in three modules only. These switched on Lean's option \code{autoImplicit}, which MathDB also refuses. The option is removed at the four places that set it, and the two definitions that relied on it now bind their universe explicitly.
+
+\subsection{Why the statements are still the same}\label{sec:same}
+
+There are two different questions here, and they have different answers.
+
+\emph{Does the final theorem still say what MathDB asks?} \Ip{} This does not depend on the library at all. The type of \leandecl{Submission.solution} is \code{Problem.Target}, which is declared in MathDB's own module; that module is not part of our repository and is supplied by the verifier. If a change inside OpenAI's library had altered the meaning of an intermediate definition, the proof might fail, but the final statement could not change.
+
+\emph{Is it still OpenAI's proof?} The changes from OpenAI's sources to v1.0.0 are those of Section~\ref{sec:backport}; the repository contains them as a patch file. For the second step we compared the compiled library of v1.1.0 with that of v1.0.0, constant by constant. No theorem of v1.0.0 is missing. Among all constants, 48 differ in form: 7 in their type and 41 in their value. They come from two kinds of rewriting: default arguments that a custom tactic used to fill in are now written out where they are used, and values computed by a custom notation are written as explicit terms. For each of the 48, Lean's kernel checked that the new form is definitionally equal to the old one. The file that states the main theorem, and the files that define abelian varieties, places, cohomology and $\Sha$ for it, agree with OpenAI's originals except in comments.
+
+\subsection{Checks}\label{sec:checks}
+
+Table~\ref{tab:checks} lists the checks recorded for v1.1.1. The third row is a control. It shows that the axiom report does detect an unproved statement.
+
+\begin{table}[ht]
+\centering\small
+\caption{Checks of release v1.1.1 against MathDB's unmodified module.}\label{tab:checks}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Check & Result\\
+\midrule
+Build of \code{Submission} with MathDB's module & succeeds, 14,553 jobs\\
+Axioms of \leandecl{Submission.solution} & \code{propext}, \code{Classical.choice}, \code{Quot.sound}\\
+Control: MathDB's file with the same statement and \code{sorry} as proof & reports the axiom \code{sorryAx}\\
+Scan of all sources, comments and strings removed & no syntax, macro or elaborator definitions, no code run at compile time, no \code{partial}, \code{opaque}, \code{axiom}, \code{sorry} or \code{native\_decide}\\
+Scan of the compiled files & no axiom and no opaque constant\\
+Comparison with v1.0.0 & 48 constants differ in form, each definitionally equal; no theorem missing\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The three axioms in the table are the standard ones of Lean and Mathlib. Since \leandecl{Submission.solution} depends on \leandecl{SAV.main}, the same check covers the theorem for all abelian varieties, in OpenAI's formulation and in the lowest universe.
+
+Three checks were \emph{not} run by us: the tool Comparator, a replay of the whole proof with \code{leanchecker --fresh}, and a build of the published source tree from scratch with the script in the repository. The full build was made in our working tree, whose sources are identical.

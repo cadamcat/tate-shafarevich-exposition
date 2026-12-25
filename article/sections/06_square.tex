@@ -1,0 +1,70 @@
+\section{The arithmetic square and the mean filtration}\label{sec:square}
+
+The local flags $F[z_v(e)]$ live at different places. To compare them one needs a single global object that contains all of them and on which one can also evaluate at the points $H_{e,\tau}$. Its construction takes up most of the manuscript. We describe what it does, with the function-field model that guides it.
+
+\subsection{The model: two directions on a surface}\label{sec:model}
+
+On $\mathbb{P}^1_u\times\mathbb{P}^1_t$ over a finite field consider the bundle $\OO\oplus\OO(0,-2)$. Along the $t$-line, over the function field of the $u$-line, its Harder--Narasimhan filtration has slopes $0$ and $-2$. After pushing sections with a pole of order at most $j$ at $t=\infty$ down to the $u$-line, one gets a trivial bundle, and the slopes are no longer visible. They can be recovered from the \emph{growth} of the space of sections. With $w=j+1$ the dimension is
+\begin{equation}\label{eq:model}
+w+(w-2)_+ ,\qquad a_+=\max(a,0):
+\end{equation}
+the second summand starts to contribute two steps later than the first, and this delay is the difference of the slopes \mscite{p.~12, with Figure 5}{594-633}.
+
+\subsection{Sections under local conditions}\label{sec:delay}
+
+In the arithmetic setting one auxiliary number field $K$ plays the part of both lines. For every real width $w\ge0$ there is an object $V[w]$ of length $w$, the analogue of the space of sections of a trivial summand. Conditions at the places $v\mid p$ are imposed on the first digits of a section, and $B[w]$ denotes the sections that satisfy them. An admissible subobject $R$ has a vertical degree, and the conditions define a filtration $\lambda$ in the usual way: the step at $-s$ is the largest $R$ that maximizes $\deg R+s\,\rank R$ \mscite{Definition 5.58, p.~94}{4897-4900}. The analogue of \eqref{eq:model} holds in general: with $\tau$ the negative of the score of $\lambda$,
+\begin{equation}\label{eq:delay}
+|B[w]|=\int(w-\tau)_+
+\end{equation}
+\mscite{Theorem 5.59, p.~95}{4905-4914}. So the delays, hence the filtration, can be read off from the lengths of spaces of sections. If the conditions require the first $d$ digits to lie in a subobject $R$ of rank $r$, the length is $rw+(1-r)(w-d)_+$; for $r=1/2$, $d=2$ this is half of \eqref{eq:model} \mscite{Example 5.75, p.~106}{5481-5495} (Figure~\ref{fig:delay}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.36cm]
+\draw[-{Stealth[length=2mm]}] (0,0) -- (6.4,0) node[right] {\small $w$};
+\draw[-{Stealth[length=2mm]}] (0,0) -- (0,9) node[above] {\small length};
+\draw[densely dashed] (0,0) -- (5.8,5.8) node[right] {\small $w$: first summand};
+\draw[very thick] (0,0) -- (2,2) -- (5.3,8.6) node[right] {\small $w+(w-2)_+$};
+\draw[dotted] (2,0) -- (2,2);
+\node[below] at (2,0) {\small $2$};
+\node[below left] at (0,0) {\small $0$};
+\end{tikzpicture}
+\caption{Growth of the space of sections in the model \eqref{eq:model}. The slope of the graph is the rank that already contributes; the break at $w=2$ is the delay of the second summand.}\label{fig:delay}
+\end{figure}
+
+For a tuple $C=(C_v)_{v\mid p}$ of local flags let $\lambda_C$ be the resulting global filtration. It depends on the local data in a controlled way:
+\begin{equation}\label{eq:contraction}
+d(\lambda_C,\lambda_{C'})\le\sum_{v\mid p}\alpha_v\,d(C_v,C'_v)
+\end{equation}
+\mscite{Theorem 6.3, p.~107}{5546-5567}.
+
+The second, horizontal direction consists of bundles called \emph{slots}, in which a section can be evaluated at an algebraic point such as $H_{e,\tau}$. A slot has a length $\mu$ and a number $\nu$, and a change of the local conditions changes the degree of the slot by exactly $\nu$ times the change of the vertical degree \mscite{Theorem 5.73, p.~104}{5406-5418}. This proportionality is what allows the \emph{same} filtration to be tested at two reductions of an algebraic point.
+
+\subsection{The existence theorem}\label{sec:existence}
+
+That such an object exists over a number field is the content of the manuscript's Theorem~7.2 \mscite{Theorem 7.2, pp.~128--129}{6614-6662}. For a given finite Galois extension $K/\QQ$ and a prime $p$ unramified in $K$ it provides an arithmetic square with all sections, slots and reading flags needed, together with two estimates:
+\begin{itemize}
+\item the degree of a slot of thickness $t$, in a fixed range of shapes, is at most $C\,t\nu$ with an absolute constant $C$;
+\item when values are prescribed on many blocks of $J$ rows of a certain binomial matrix, the loss of degree is at most $C\bigl(J/k+\alpha R_K\bigr)t\nu$. Here $k$ is the number of digits in the slot, $R_K=\log|\mathrm{disc}\,K|/[K:\QQ]$, and $\alpha\in[0,1]$ measures how irregular the pattern of prescribed values is; it can be made small \mscite{Example 7.3, p.~129}{6682-6694}. The constant $C$ does not depend on $K$ or on the number of blocks.
+\end{itemize}
+The independence of $K$ is essential, because the field that contains all the points $H_{e,\tau}$ grows without bound as $M$ grows, and the final constant $c_{A,k}$ in \eqref{eq:contradiction} must not depend on it.
+
+The proof fills Part~III. Two inputs come from another OpenAI manuscript \cite{OAIEll}. The first is its arithmetic tensor product formula, the source of the tensor functionals from which the entropies in Part~III are built. The second is its localized packet estimate, which bounds from below the entropy, and from above the height, of tuples of algebraic integers in prescribed boxes \mscite{Section 7, p.~127, with Reference 31}{6550-6567}, \mscite{p.~166, with Theorem 7.2}{8504-8545}. Part~III turns these numerical statements into linear algebra: entropies become lengths in abelian categories (its Sections~8--10), rank bounds are obtained by sampling and by estimates on graphs (its Sections~11--14), sections are recovered from their restrictions by interpolation (its Section~15), and the degree bounds are made to hold simultaneously and uniformly in $K$ (its Sections~16--20). To have infinitely many conditions at once, the manuscript works in elementary extensions and uses a selection theorem that reduces everything to finite lists of conditions \mscite{Theorem 7.6, p.~130}{6734-6737}.
+
+\subsection{The mean filtration}\label{sec:mean}
+
+The packing argument needs independent copies: readings on disjoint blocks of bits must give filtrations with independent scores. In a general arithmetic square the filtrations $\lambda_C$ do not have this property, since one height function is shared by all blocks. The manuscript therefore chooses the square, by an extremal argument, so that $\lambda_{C+C'}=\lambda_C+\lambda_{C'}$ for readings on disjoint blocks. In this square it then averages the rescaled filtrations $\lambda_{sC}/s$ over small scales $s$, with most of the weight on scales at which prescribed degree bounds hold. The result is a homogeneous mean $\Phi$, additive in the same way, that gives independent scores \mscite{Section 21, p.~516}{26596-26605}.
+
+\begin{theorem}[Mean filtration, abridged]\label{thm:mean}
+For each scale $s$ let $u_s\ge0$ be a given combination of losses of degree. Suppose that in some arithmetic square the average of $u_s$ over each of the prescribed finite grids of scales is at most one. Then there is an arithmetic square with the same structural parameters and a homogeneous map $\Phi$ from tuples of local flags of height zero to global filtrations of height zero, such that
+\begin{enumerate}[label=(\arabic*)]
+\item $\Phi$ preserves order, averages traces, sends a constant tuple to its value, and satisfies $d(\Phi(C),\Phi(C'))\le\sum_v\alpha_vd(C_v,C'_v)$;
+\item for readings on disjoint blocks of bits, $\lambda_{C+C'}=\lambda_C+\lambda_{C'}$ and $\Phi(C+C')=\Phi(C)+\Phi(C')$, and $\Phi(C)$ and $\Phi(C')$ have independent scores;
+\item finitely many values $\Phi(C)$ can be approximated together, to any accuracy, by one finite tree of geodesic interpolations between filtrations $\lambda_{sC}/s$ with $s$ arbitrarily small, where leaves of total weight at least $9/10$ satisfy $u_s\le21$.
+\end{enumerate}
+\emph{\mscite{Theorem 21.3, p.~517}{26625-26662}}
+\end{theorem}
+
+The hypothesis on $u_s$ is checked, by means of the degree bounds of Theorem~7.2, in the proof of the manuscript's Proposition~23.4 \mscite{p.~535, with Theorem 21.3}{27566-27577}. \Ip{} Property (1) gives step (c) of Section~\ref{sec:collision}, property (2) gives the independent copies in Theorem~\ref{thm:packing}, and property (3) links $\Phi$ to the actual spaces of sections on which the points $H_{e,\tau}$ can be used.
+
+The order of choices is important here too. The vector $e$ found by packing depends on $\Phi$. If one built a new square adapted to this $e$, then $\Phi$ would change and the upper bound for $\delta_e$ would be lost. So the square is fixed first, with room reserved for all $3^m-1$ differences and all $\tau\in\Gamma$ \mscite{Section 23, p.~532}{27418-27424}, \mscite{Proposition 23.4, p.~534}{27516-27528}.

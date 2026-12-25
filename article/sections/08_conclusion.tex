@@ -1,0 +1,48 @@
+\section{Conclusion, consequences and imported results}\label{sec:conclusion}
+
+\subsection{End of the proof}
+
+Suppose $\Sha(A/k)$ is infinite for a geometrically simple, principally polarized $A$. For classes of order $M\to\infty$ choose $p$, the points and the field $K$ as in Section~\ref{sec:points}, and one arithmetic square with its mean $\Phi$ for all differences at once. Section~\ref{sec:collision} gives some $e\ne0$ with $|\delta_e|\le P^{-4}$. Theorem~\ref{thm:detect} applies to this $e$, in the same model and with the same $\Phi$, and gives
+\[
+0<\frac{c_{A,k}}{P}\le\delta_e\le P^{-4},
+\]
+so $c_{A,k}\le P^{-3}$, which is false for large $P$. Hence the orders in $\Sha(A/k)$ are bounded, and by \eqref{eq:descent} the group is finite. The reduction of Section~\ref{sec:outline} extends this to all abelian varieties \mscite{Section 30, pp.~599--600}{30964-30984}.
+
+The argument is by contradiction, with ``$P$ sufficiently large'' at several places. We found no explicit bound for the order or the exponent of $\Sha(A/k)$ in the manuscript.
+
+\subsection{Consequences stated in the manuscript}
+
+Finiteness makes several known conditional results unconditional.
+
+\begin{itemize}
+\item For every prime $\ell$ and every finite extension $K/k$, the corank of $\Sel_{\ell^\infty}(A/K)$ equals the rank of $A(K)$, and the maximal divisible subgroup of $\Sel_{\ell^\infty}(A/K)$ is $A(K)\otimes\QQ_\ell/\ZZ_\ell$ \mscite{Corollary 1.8, p.~14}{692-696}.
+\item The Cassels--Tate pairing is perfect, and $\#\Sha(E/k)$ is a square for every elliptic curve $E$ \mscite{Section 30.2, p.~601}{31023-31038}.
+\item For every elliptic curve $E$ over a number field, the root number is $(-1)^{\rank E(k)}$ \mscite{Corollary 30.2, p.~600}{31014-31019}. This uses the parity theorem of T.~and V.~Dokchitser \cite{Dokchitser}, whose hypothesis is the finiteness of the $2$- and $3$-primary parts of $\Sha$ over $k(E[2])$.
+\item A torsor $T$ under $A$ has a rational point if and only if its Brauer--Manin set is nonempty. If $T$ is everywhere locally soluble of period $m>1$, a single algebraic Brauer class with constant local evaluations obstructs, with sum of invariants $1/m$ \mscite{Corollary 1.10, p.~14}{719-722}. This builds on Manin \cite{Manin} and Creutz \cite{Creutz}.
+\end{itemize}
+
+The manuscript does not claim the Birch--Swinnerton-Dyer formula of Section~\ref{sec:bsd} over number fields.
+
+\subsection{Imported results}\label{sec:imports}
+
+The manuscript is not self-contained. Table~\ref{tab:imports} is a selection of the main inputs that are proved elsewhere. The first three rows are themselves OpenAI manuscripts of December 2026, and we did not examine them. We located the citations by a search of the manuscript's text. Textbook facts are omitted, and so are works used at single steps, for example those of Faltings and Chai \mscite{p.~23, with Reference 13}{1194-1196}, Chambert-Loir and Thuillier \mscite{p.~22, with Reference 8}{1123-1126}, Gubler \mscite{p.~26, with Reference 18}{1328-1332}, Tao \mscite{p.~248, with Reference 46}{12737-12739}, and Bhatt, Morrow and Scholze \mscite{p.~446, with Reference 3}{22948-22951}. OpenAI's proof of the Tate conjecture for divisors \cite{OAITate} is not an input. The manuscript cites it for background and as the model of its method \mscite{p.~4, with Reference 60}{168-183}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Main inputs of the manuscript's proof (a selection).}\label{tab:imports}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\toprule
+Input & Use & Cited at\\
+\midrule
+OpenAI \cite{OAIEll}: arithmetic tensor product formula, localized packet estimate, flag geometry, pressure calculus & construction of the arithmetic square; also basic facts on flags & \mscite{p.~2, with Reference 31}{88-91}, \mscite{p.~127, with Reference 31}{6556-6567}\\
+OpenAI \cite{OAIErh}: zeros of Dedekind zeta functions & estimates for sections under local conditions, over auxiliary fields & \mscite{p.~2, with Reference 32}{88-91}\\
+OpenAI \cite{OAIAtg,OAISac}: arithmetic tensor geometry & representation of the multiples by points in a cone of filtrations & \mscite{p.~3, with Reference 62}{138-141}\\
+Finite descent \cite{LangTate,MilneADT} & boundedness of orders suffices & \mscite{p.~1, with Theorem 1.1}{19-22}\\
+Theta groups \cite{Mumford} & reduction to principal polarizations & \mscite{p.~3, with Reference 56}{114-123}\\
+Chebotarev density theorem, cited from \cite{ThornerZaman} & choice of $p$ & \mscite{p.~5, with Reference 61}{237-239}\\
+Specialization of conormal varieties \cite{CodogniKramer} & method for the index bound, Proposition~\ref{prop:index}; the manuscript proves the version it needs, for equations with multiplicities & \mscite{p.~10, with Proposition 2.6}{486-490}, \mscite{p.~19, with Reference 9}{970-973}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The localized packet estimate, the tensor product formula and the sections of \cite{OAIEll} on pressure are cited throughout Part~III. The theorem on zeros of Dedekind zeta functions is cited by number only once, in the introduction, and we found no later passage that names it. \Ip{} For a reader of the manuscript, Theorem~\ref{thm:main} therefore depends on these inputs. The Lean proof is in a different position, since it may not assume them (Section~\ref{sec:oailean}).

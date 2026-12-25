@@ -1,0 +1,60 @@
+\section{Background}\label{sec:background}
+
+\subsection{Definition}
+
+Let $A$ be an abelian variety over a number field $K$, and write $H^1(K,A)=H^1(\Gal(\Kbar/K),A(\Kbar))$ for Galois cohomology with the discrete topology on $A(\Kbar)$. This group classifies the torsors of $A$ over $K$ \cite{LangTate}. For each place $v$, finite or infinite, choose an embedding $\Kbar\to\Kvbar$; this gives a restriction map $H^1(K,A)\to H^1(K_v,A)$, which does not depend on the choice. Then
+\begin{equation}\label{eq:sha}
+\Sha(A/K)=\ker\Bigl(H^1(K,A)\longrightarrow\prod_v H^1(K_v,A)\Bigr).
+\end{equation}
+The \emph{period} of a torsor is the order of its class. The \emph{index} is the greatest common divisor of the degrees of its closed points. A closed point of degree $d$ trivializes the torsor over a field of degree $d$, so by corestriction the period divides the index. The proof uses this elementary fact at its decisive point (Section~\ref{sec:period}).
+
+\subsection{Descent, and why it does not give finiteness}\label{sec:descent}
+
+Multiplication by $n$ on $A(\Kbar)$ gives the descent sequence
+\begin{equation}\label{eq:descent}
+0\longrightarrow A(K)/nA(K)\longrightarrow \Sel_n(A/K)\longrightarrow \Sha(A/K)[n]\longrightarrow 0 ,
+\end{equation}
+where the Selmer group $\Sel_n(A/K)\subset H^1(K,A[n])$ consists of the classes that come from $A(K_v)$ at every place. A Selmer class is unramified outside the primes dividing $n$, the primes of bad reduction and the infinite places. By the Hermite--Minkowski theorem there are only finitely many such classes, so all three groups are finite \cite[Theorem~5]{LangTate}, \cite[\S I.6]{MilneADT}.
+
+Hence $\Sha(A/K)$ is a torsion group with finite $n$-torsion for every $n$. Its $p$-primary part has the form $(\QQ_p/\ZZ_p)^{\delta_p}\oplus F_p$ with $F_p$ finite. The conjecture says that $\delta_p=0$ for all $p$ and $F_p=0$ for almost all $p$. Descent alone cannot show this. It works with the field $K(A[n])$, which grows with $n$, and the bounds it gives grow as well. What is missing is one bound on the \emph{orders} of the elements that holds for all $n$ at once.
+
+Two neighbouring theorems do not fill this gap. Over a global function field, finiteness of a single primary part of $\Sha(A/K)$ already implies finiteness of the whole group and the Birch--Swinnerton-Dyer formula \cite{TateBSD,MilneAT,KatoTrihan}. No such implication is known over number fields. The other finiteness conjecture that bears Shafarevich's name, on abelian varieties with good reduction outside a fixed set of places, is a theorem of Faltings \cite{Faltings}, extended by Zarhin to abelian varieties without a polarization of fixed degree \cite{Zarhin}. It counts abelian varieties; it does not count torsors of one abelian variety.
+
+\subsection{Known cases}\label{sec:known}
+
+Table~\ref{tab:known} lists the main finiteness theorems for $\Sha$ over number fields that precede \cite{OAISha}. They all use an $L$-value, a first derivative of an $L$-function, or a Selmer group of corank at most one. The manuscript gives a similar survey \mscite{Section 1.1, pp.~1--2}{27-68}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Finiteness theorems for $\Sha$ over number fields. Last row: \Pc}\label{tab:known}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+Authors & Abelian varieties and hypothesis & Method\\
+\midrule
+Rubin \cite{Rubin} & elliptic curves over an imaginary quadratic field $K$ with complex multiplication by its integers and $L(E/K,1)\neq0$ & elliptic units\\
+Gross--Zagier \cite{GrossZagier}, Kolyvagin \cite{KolyvaginQ,KolyvaginES} & elliptic curves over $\QQ$ with $\ord_{s=1}L(E,s)\le1$; all such curves by modularity \cite{Wiles,TaylorWiles,BCDT} and nonvanishing theorems for twists \cite{BFH,MurtyMurty} & Heegner points\\
+Kato \cite{Kato} & elliptic curves over $\QQ$ with $L(E,1)\neq0$, one prime at a time, and twists of $E$ by Dirichlet characters $\chi$ with $L(E,\chi,1)\neq0$ & Euler system of Beilinson elements\\
+Kolyvagin--Logachev \cite{KolyvaginLogachev} & certain simple quotients of $J_0(N)$ in analytic rank zero & Heegner points\\
+Zhang \cite{Zhang} & abelian varieties attached to Hilbert newforms over totally real fields, analytic order at most one, local conditions & Heegner points on Shimura curves\\
+Bhargava--Skinner--Zhang \cite{BSZ} & a majority of elliptic curves over $\QQ$, ordered by height & Selmer averages and Iwasawa theory\\
+OpenAI \cite{OAISel} & elliptic curves over $\QQ$ for which $\Sel_{\ell^\infty}(E/\QQ)$ has corank zero or one for one prime $\ell$ \mscite{p.~2, with Reference 33}{56-59}; an OpenAI manuscript that we did not examine & Selmer group at one prime\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For elliptic curves over $\QQ$ of analytic rank at least two nothing of this kind was available: no such curve was known to have finite $\Sha$. MathDB's page for the problem says so in its survey of known results \cite{MathDB}. The page makes this statement for all number fields. There it needs a qualification, since base change from $\QQ$ gives examples. Suppose that an elliptic curve $E$ over $\QQ$ and its quadratic twist $E^{(d)}$ both have analytic rank one, and put $K=\QQ(\sqrt d)$. Then $L(E/K,s)=L(E,s)L(E^{(d)},s)$ has a zero of order two at $s=1$. The restriction of scalars of $E_K$ to $\QQ$ is isogenous to $E\times E^{(d)}$, so $\Sha(E/K)$ is finite by the theorem of Gross--Zagier and Kolyvagin for the two factors. Such pairs exist: by the nonvanishing theorems \cite{BFH,MurtyMurty}, a curve of analytic rank zero has infinitely many quadratic twists of analytic rank one, and these are quadratic twists of each other.
+
+\subsection{The Birch--Swinnerton-Dyer formula and the Cassels--Tate pairing}\label{sec:bsd}
+
+For an abelian variety $A$ over $K$ with $L$-function $L(A,s)$, the conjecture of Birch and Swinnerton-Dyer, in Tate's form, predicts that $r=\rank A(K)$ is the order of vanishing of $L(A,s)$ at $s=1$, and that
+\[
+\lim_{s\to1}\frac{L(A,s)}{(s-1)^r}
+=\frac{\#\Sha(A/K)\cdot\Reg(A/K)}{\#A(K)_{\mathrm{tors}}\cdot\#A^\vee(K)_{\mathrm{tors}}}\cdot\Omega_A\prod_{v\nmid\infty}c_v ,
+\]
+where $\Reg$ is the regulator, $c_v$ are the Tamagawa numbers and $\Omega_A$ is the period, with the discriminant of $K$ included \cite{BSD,TateBSD}. The formula makes sense only if $\Sha(A/K)$ is finite. A proof of finiteness does not prove the formula, nor its statement about the rank.
+
+Cassels, for elliptic curves, and Tate, in general, constructed a pairing
+\[
+\Sha(A/K)\times\Sha(A^\vee/K)\longrightarrow\QQ/\ZZ
+\]
+whose left and right kernels are the maximal divisible subgroups \cite{Cassels,TateICM}, \cite[Theorem~I.6.13]{MilneADT}. If the groups are finite, the pairing is perfect. For an elliptic curve it is alternating, so a finite $\Sha(E/K)$ has square order. For general principally polarized abelian varieties the order is a square or twice a square \cite{PoonenStoll}.

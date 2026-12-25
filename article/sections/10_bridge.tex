@@ -1,0 +1,88 @@
+\section{The bridge from OpenAI's theorem to MathDB's statement}\label{sec:bridge}
+
+The bridge is the directory \code{ShaBridge} of our repository \cite{XuPort}, 889 lines of Lean. It proves \leandecl{Submission.solution}, whose type is MathDB's \code{Problem.Target}, from \leandecl{SAV.main}. Theorem~\ref{thm:bridge} and the six steps of its proof below are proved in Lean.
+
+The plan and part of the code are OpenAI's. Its proof of the comparator statement \leandecl{SAV.AbVar.finite\_tateShafarevich} already goes from Mathlib's cohomology, with coefficients over $\Kbar$, to the group in \leandecl{SAV.main}, for every abelian variety over a number field in \code{Type}, by an injective map (\leandecl{SAV.AbVar.toSha}). Steps~3, 5 and~6 below follow that proof, and Steps~2 and~4 use constructions from OpenAI's library. Our own part is the change of field and universe, the abelian variety of a Weierstrass curve with an equivariant isomorphism of points, and the comparison of places of two isomorphic fields. Each step says what is taken over.
+
+\begin{theorem}\label{thm:bridge}
+Let $K$ be a number field in any universe, $W$ an elliptic Weierstrass curve over $K$, and $e\colon K\to K_0$ an isomorphism onto a number field $K_0$ in the lowest universe. Let $A_0$ be the abelian variety over $K_0$, in OpenAI's sense, attached to the transported curve $W_0=e(W)$. Then there is an injective map
+\[
+\Sha_{\mathrm{MathDB}}(W)\hookrightarrow\Sha(A_0/K_0),
+\]
+where the right side is the group in OpenAI's theorem. Hence the left side is finite.
+\end{theorem}
+
+The map is \leandecl{ShaBridge.toSha}, its injectivity \leandecl{ShaBridge.toSha\_injective}. We did not prove that it is a homomorphism or that it is onto, since finiteness needs neither. The last step in Lean is short:
+
+\LeanSnippet{bridge_main.lean}{Bridge, ShaBridge/Main.lean}
+
+\subsection*{Step 1. A field in the lowest universe}
+
+Lean sorts types into universes. MathDB's statement allows $K$ to live in any of them, OpenAI's theorem speaks about \code{Type} only. By the theorem of the primitive element, $K\cong\QQ[x]/(f)$ for the minimal polynomial $f$ of a generator, and the quotient on the right lives in \code{Type} (\leandecl{ShaBridge.exists\_ringEquiv\_numberField\_type}). An isomorphism $e\colon K\to K_0$ extends to an isomorphism $\bar e\colon\Kbar\to\overline{K_0}$, and conjugation by $\bar e$ gives a continuous surjective homomorphism
+\[
+\varphi\colon G_{K_0}\to G_K,\qquad \bar e(\varphi(\sigma)x)=\sigma(\bar e x)
+\]
+(\leandecl{ShaBridge.conjHom}). This step is ours.
+
+\subsection*{Step 2. From a Weierstrass equation to a group scheme}
+
+OpenAI's library contains the projective Weierstrass curve as a group scheme, with a proof that it is proper and geometrically integral. It also contains isomorphisms of groups from the points of this scheme to the projective points of the curve (\leandecl{EC.agpPoints}), and from these, over a field, to the affine nonsingular points and the point at infinity used by Mathlib (\leandecl{EC.affineEquiv}). The bridge makes the group scheme an abelian variety in the sense of \leandecl{SAV.AbVar} (\leandecl{ShaBridge.toSAV}), passes from the points in that sense to the points above, and proves that the resulting isomorphism is compatible with field automorphisms (\leandecl{ShaBridge.pointEquivAffine}, \leandecl{ShaBridge.pointEquivAffine\_map}). Together with Step~1 this gives an isomorphism
+\[
+\psi\colon W(\Kbar)\to A_0(\overline{K_0}),\qquad \psi(\varphi(\sigma)P)=\sigma\,\psi(P)
+\]
+(\leandecl{ShaBridge.psi}, \leandecl{ShaBridge.psi\_map}).
+
+\subsection*{Step 3. From continuous cohomology to crossed homomorphisms}
+
+Mathlib defines continuous cohomology by a complex of homogeneous cochains, OpenAI uses crossed homomorphisms. To every class $x$ in Mathlib's $H^1$ the bridge attaches a representing cocycle and evaluates it to a continuous crossed homomorphism $z_x\colon G_K\to W(\Kbar)$. Two facts are needed: if $z_x-z_y$ is a coboundary, then $x=y$ (\leandecl{ShaBridge.eq\_of\_sub}); and if $x$ restricts to zero along a continuous homomorphism, then $z_x$ becomes a coboundary along it (\leandecl{ShaBridge.local\_zero}). The definitions, lemmas and proofs of this step are OpenAI's. We adapted them from the file \code{ShaCohomology.lean} of its library, which could not be imported because it declares a name that MathDB's module declares too; in our version the groups may live in any universe.
+
+\subsection*{Step 4. Places and completions}
+
+Let $v_0$ be a place of $K_0$. It has a place $v$ of $K$ below it: the restriction of the absolute value if $v_0$ is infinite, the intersection of the prime ideal with $\OO_K$ if $v_0$ is finite. The field map extends to the completions, $K_v\to(K_0)_{v_0}$ (\leandecl{ShaBridge.infMap}, \leandecl{ShaBridge.finMap}). At infinite places this map is Mathlib's; at finite places the construction is copied from OpenAI's library (\leandecl{finiteCompletionMap}). The places below, and the fact that every place of $K_0$ is covered, which is the direction needed, are our part.
+
+\subsection*{Step 5. The local condition}
+
+Let $x\in\Sha_{\mathrm{MathDB}}(W)$, let $v_0$ be a place of $K_0$, $v$ the place below it, and $L=(K_0)_{v_0}$. MathDB's condition at $v$ is formulated with one chosen embedding $\Kbar\to\Kvbar$. OpenAI's condition at $v_0$ is formulated with another embedding, $\overline{K_0}\to\overline L$. The two are compared by a lemma of OpenAI (\leandecl{ShaCohomology.local\_coboundary}), which we state for crossed homomorphisms. The proof is OpenAI's too.
+
+\begin{lemma}[OpenAI]\label{lem:local}
+Let $z\colon G_K\to B$ be a crossed homomorphism. Let $\rho\colon G_{K_v}\to G_K$ be the restriction along an embedding $j\colon\Kbar\to\Kvbar$, and suppose that $z(\rho(s))=\rho(s)P-P$ for some $P\in B$ and all $s\in G_{K_v}$. Let $i\colon\Kbar\to\overline L$ be any embedding over $K\to K_v\to L$, and let $r(g)\in G_K$, for $g\in G_L$, satisfy $i(r(g)x)=g(i(x))$. Then there is $Q\in B$ with $z(r(g))=r(g)Q-Q$ for all $g\in G_L$.
+\end{lemma}
+
+\begin{proof}
+Extend $K_v\to L$ to an embedding $\beta\colon\Kvbar\to\overline L$. Then $\beta j$ and $i$ are two embeddings of $\Kbar$ over $K$, so there is $\tau\in G_K$ with $i\tau=\beta j$. For $g\in G_L$ let $s\in G_{K_v}$ be its restriction along $\beta$. Applying $i$ shows $r(g)\,\tau=\tau\,\rho(s)$. Compute $z$ of both sides:
+\[
+z(r(g))+r(g)z(\tau)=z(\tau)+\tau z(\rho(s))=z(\tau)+\tau\rho(s)P-\tau P=z(\tau)+r(g)\tau P-\tau P .
+\]
+Hence $z(r(g))=r(g)Q-Q$ with $Q=\tau P-z(\tau)$.
+\end{proof}
+
+In OpenAI's version the three fields $K$, $K_v$ and $L$ live in the lowest universe. In ours, which follows, the field $M$ (the $L$ above) may live in a universe different from that of $K$ and $K_v$. This freedom is needed, since $K$ and $K_0$ may live in different universes. The library's restriction map $G_L\to G_{K_v}$ requires a common universe, so the element $s$ in the proof is constructed directly (\leandecl{ShaBridge.exists\_res}).
+
+\LeanSnippet{bridge_local.lean}{Bridge, ShaBridge/Galois.lean (proof omitted)}
+
+Apply Lemma~\ref{lem:local} with $B=W(\Kbar)$ and with $i$ the composite of $\bar e$ and OpenAI's embedding. The transported crossed homomorphism $\psi\circ z_x\circ\varphi$ on $G_{K_0}$ becomes, on the local Galois group, the coboundary of $\psi(Q)\in A_0(\overline{K_0})$. The image of $\psi(Q)$ in $A_0(\overline L)$ then shows that OpenAI's local condition at $v_0$ holds, with coefficients in $A_0(\overline L)$ (\leandecl{ShaBridge.exists\_local}, \leandecl{ShaBridge.mem\_sha}).
+
+This is the place where the two versions of the local coefficients meet, and OpenAI's comparator proof passes it in the same way for abelian varieties over number fields in \code{Type}. The step goes from the stronger condition, triviality with coefficients over $\Kbar$, to the weaker one. That direction is formal, and Greenberg's approximation theorem is not used. \Ip{} An opposite bridge, from MathDB's statement to the classical one, would need it.
+
+\subsection*{Step 6. Injectivity}
+
+Let $x,y\in\Sha_{\mathrm{MathDB}}(W)$ have the same image. Then $\psi\circ(z_x-z_y)\circ\varphi$ is the coboundary of some point of $A_0(\overline{K_0})$. Since $\varphi$ is surjective and $\psi$ is an equivariant isomorphism, $z_x-z_y$ is a coboundary on $G_K$, and $x=y$ by Step~3. The argument is that of OpenAI's comparator proof, with $\varphi$ and $\psi$ added. This proves Theorem~\ref{thm:bridge}, and with \leandecl{SAV.main} the finiteness of $\Sha_{\mathrm{MathDB}}(W)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=5pt, fill=black!3},
+  arr/.style={-{Stealth[length=2mm]}, semithick}, lab/.style={font=\footnotesize, align=center}]
+\node[box, text width=4.4cm] (a) at (0,0) {$x\in\Sha_{\mathrm{MathDB}}(W)$\\ class over $K$, any universe};
+\node[box, text width=4.4cm] (b) at (8.6,0) {crossed homomorphism\\ $z_x\colon G_K\to W(\Kbar)$};
+\node[box, text width=4.4cm] (c) at (8.6,-2.6) {$\psi\circ z_x\circ\varphi\colon$\\ $G_{K_0}\to A_0(\overline{K_0})$};
+\node[box, text width=4.4cm] (d) at (0,-2.6) {class in $\Sha(A_0/K_0)$,\\ finite by \texttt{SAV.main}};
+\draw[arr] (a) -- node[lab, above] {Step 3} node[lab, below] {representing cocycle} (b);
+\draw[arr] (b) -- node[lab, right] {Steps 1, 2} (c);
+\draw[arr] (c) -- node[lab, above] {Steps 4, 5} node[lab, below] {local conditions} (d);
+\draw[arr, densely dashed] (a) -- node[lab, left] {injective\\ (Step 6)} (d);
+\end{tikzpicture}
+\caption{The bridge.}\label{fig:bridge}
+\end{figure}
+
+\Ip{} The bridge also says something about the definitions. It shows that OpenAI's group for a Weierstrass curve contains a copy of the set that MathDB defines. So, if one accepts MathDB's definition, OpenAI's theorem is not true merely because its group was defined too small.

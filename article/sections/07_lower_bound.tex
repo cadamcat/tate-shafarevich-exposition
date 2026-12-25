@@ -1,0 +1,48 @@
+\section{Repulsion: a gain for every difference}\label{sec:lower}
+
+\subsection{The mechanism on one bit}
+
+Let $y$ and $b$ be independent fair bits. Then $y$ and $y-b$ (modulo two) are also independent fair bits, and together they determine $(y,b)$. Suppose a flag $U$ satisfies $\pair{U}{F[y]}>0$, and suppose that replacing $y$ by $y-b$ changes this pairing by less than its value. The pairing with $U$ is superadditive on sums of independent flags, and $F[y,b]=F[y]+F[y-b]$. Therefore
+\[
+\pair{U}{F[y,b]}-\pair{U}{F[y]}\ \ge\ \pair{U}{F[y-b]}\ >\ 0
+\]
+\mscite{Example 1.7, p.~11}{542-548}. In words: if $U$ knows something about $y$ and cannot tell $y$ from $y-b$, then $U$ gains when $b$ is revealed.
+
+\Ip{} In the proof, $y$ is a uniform element of $\Gamma$, and the translation is $b\tau$ from \eqref{eq:shift}. At the embedding $u_0$ one sees $y$, at $u_1$ one sees $y-b\tau$, and both are reductions of the same global data. This is why $U$ cannot tell them apart.
+
+\subsection{Repetition}\label{sec:repeat}
+
+A single $b\tau$ is not uniform on $\Gamma$. So one takes $D=r^j$, writes elements of $\Gamma\cong(\ZZ/D)^{2g}$ in base $r$, and uses the $k^*$ place values $\tau_1,\dots,\tau_{k^*}$ with independent digits $b_1,\dots,b_{k^*}$. Then $\sum_ib_i\tau_i$ is uniform on $\Gamma$, and adjoining $y$ after such a block of translations reveals all its digits. The process can then start again with the same $y$. With $N$ blocks one gets flags $T_0,T_1,\dots,T_N$: the reading $T_j$ contains all $x,z$, the symbol $y$, and the digits of the first $j$ blocks, and is divided by $\sqrt{\log|\Gamma|}$ \mscite{p.~11, with Example 1.7}{549-571}, \mscite{p.~595, with Theorem 28.4}{30742-30769}.
+
+\begin{theorem}[Lower bound from repeated readings, abridged]\label{thm:repeat}
+Let $X$ be a random flag (a leaf of a finite weighted tree) whose distance to a flag $H$ is at most one, where $H$ is fixed by all translations of the schedule. Suppose that on average $\pair{X}{F[y]/\sqrt{\log|\Gamma|}}\ge\alpha$, and that each of the $Nk^*$ translations can be realized on $X$ at both reductions with average cost at most $\varepsilon$. Let $H'$ be a flag within $\delta$ of the interpolation of the flags $H$ along the tree. Then for every $R\ge0$
+\[
+\frac1N\pair{H'}{T_N-T_0}\ \ge\ \alpha-\frac{1+\delta}{\sqrt N}-k^*\bigl(R\,\varepsilon+2\tau_2(R)\bigr),
+\]
+where $\tau_2(R)$ is the $L^2$ norm of $(|G|-R)_+$ for a standard Gaussian $G$. \emph{\mscite{Theorem 28.4, p.~591}{30529-30548}}
+\end{theorem}
+
+\Ip{} The three error terms have clear sources. The flags $T_0$ and $T_N$ are at distance $\sqrt N$ by \eqref{eq:gauss}, so by \eqref{eq:fourpoint} passing from $X$ to $H$ costs $O(\sqrt N)$ in total and $O(1/\sqrt N)$ per block. The other two terms are the cost of the translations and the cost of cutting off Gaussian tails at $R$. The gain $\alpha$ is made once per block, so repetition wins against the first error.
+
+\subsection{Where the hypotheses come from}\label{sec:hyp}
+
+The theorem is applied with $H'$ close to the mean $\Phi$ of the joint readings of $Nk^*$ independent copies of $z_v(e)$, suitably scaled. The mean is fixed by all translations of $y$, because its readings do not contain $y$; so its own pairing with $F[y]$ is zero. The work lies in moving it, at a cost of distance at most one, to a flag $X$ that has a positive pairing with $F[y]$ and that respects both reductions of $H_{e,\tau}$. Sections~24 to~27 of the manuscript do this.
+
+\begin{itemize}
+\item \emph{A flag that reads a torsion point and hardly notices translations.} The manuscript's Section~25, on the complex places, constructs from evaluations of sections on a grid of torsion points a flag $Y$ with $\pair{Y}{F[y]/\sqrt h}\to1$, where $h=0.01\,(\log P)/g$ is the approximate size of $\log r$, and with distance $o(1)$ between $Y$ and its translates, measured after adding the flag of the reading that controls the translation \mscite{Theorem 25.5, p.~547}{28194-28214}.
+\item \emph{The two reductions.} For every switch there is a modified flag on a slot. The translation from \eqref{eq:shift} carries it, up to $o(1)$ in mean square, to the unmodified one, even after conditioning on an event of probability of order $f$. Its loss of degree is $O(sP^{0.6-0.18/g})$, where $s$ is the scale of the slot \mscite{Proposition 26.3, p.~564}{29096-29122}.
+\item \emph{Counting common sections.} Imposing such a condition on the values in a slot gives a new flag on the global sections. Its pairing with other flags increases by the pairing on the slot, and its height increases by no more than the loss of degree \mscite{Theorem 27.6, p.~582}{30044-30059}.
+\end{itemize}
+The comparison that makes the cost $\varepsilon$ tend to zero is again $P^{0.6-0.18/g}$ against $fP=P^{0.6}$: the degree lost to the points $H_{e,\tau}$ is of smaller order than the length available on an event of probability $f$ at depth $P$. \Ip{} This margin comes from the exponent $1+1/g$ in Proposition~\ref{prop:points}.
+
+\subsection{The lower bound}\label{sec:detection}
+
+Since $\Phi$ is additive on independent blocks, the total gain over the $N$ blocks is a multiple of the single number $\delta_e$:
+\begin{equation}\label{eq:gain}
+\frac{1}{N}\pair{\Phi(\mathcal R)}{T_N-T_0}=\frac{k^*P\log P}{\sqrt{h\log|\Gamma|}}\;\delta_e ,
+\end{equation}
+where $\mathcal R$ is the scaled tuple of joint readings \mscite{Equation (29.2), p.~596}{30777-30782}. The factor in front of $\delta_e$ is $P$ times a quantity that tends to a positive constant. Now choose constants in this order: first $N$, so that $1/\sqrt N$ is small compared with $\alpha$; then the cutoff $R$, so that the tail term is small; then $P$, so large that the cost $\varepsilon$ is small \mscite{Section 29.4, p.~599}{30935-30962}. The result is the second estimate in \eqref{eq:contradiction}.
+
+\begin{theorem}\label{thm:detect}
+In the model of Section~\ref{sec:mean}, for all sufficiently large $P$ and every $e\in\{-1,0,1\}^m\setminus\{0\}$ one has $\delta_e\ge c_{A,k}/P$, where $c_{A,k}>0$ depends only on $A$ and $k$ (and on fixed choices made for them). \emph{\mscite{Theorem 29.1, p.~595}{30733-30741}}
+\end{theorem}

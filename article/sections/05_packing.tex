@@ -1,0 +1,57 @@
+\section{Crowding: flags, readings and the packing theorem}\label{sec:packing}
+
+\subsection{Flags}\label{sec:flags}
+
+A \emph{flag} on a finite-dimensional vector space $V_0$ is a decreasing filtration $(U_s)_{s\in\RR}$ that is $V_0$ for small $s$ and $0$ for large $s$; the vectors of $U_s$ are said to have score at least $s$. Two flags $U,V$ always have a common adapted basis. Choosing a vector of that basis at random gives a pair of scores $(w_U,w_V)$, and one puts
+\[
+\pair UV=\EE(w_Uw_V),\qquad d(U,V)^2=\EE(w_U-w_V)^2
+\]
+\mscite{Definition 1.5, p.~7}{342-356}. With this distance the flags form a complete metric cone of nonpositive curvature, in which any two flags are joined by a unique segment \mscite{Proposition 3.7, p.~44}{2299-2315}. The proof uses lattices of subobjects with a real-valued length instead of a vector space; the definitions are the same.
+
+Pairs of flags behave as in Euclidean space, triples do not. Give a line in a plane score one and the quotient score zero. Two distinct lines have pairing $0$ and distance $1$. Three distinct lines cannot be described by three random variables at the same time: three events of probability $1/2$ would have to be pairwise disjoint \mscite{Example 3.8, p.~45}{2327-2332}. So no joint law may be assumed for three or more flags in general. The manuscript uses joint laws only for families that have one; it calls them \emph{classical} \mscite{Definition 3.6, p.~44}{2296-2298}, and the independent copies in Section~\ref{sec:thmpacking} are of this kind. Otherwise it works with the laws of pairs. The main tool is the four-point inequality
+\begin{equation}\label{eq:fourpoint}
+|\pair{X-X'}{Y-Y'}|\le d(X,X')\,d(Y,Y')
+\end{equation}
+\mscite{Lemma 3.12, p.~46}{2382-2386}.
+
+Now let $t$ be a function of finitely many independent fair bits that is uniformly distributed on $2^j$ values. The proof attaches to it a \emph{reading flag} $F[t]$. It depends only on the partition of the bit strings into the fibres of $t$, and its score has a centered Gaussian law whose variance is the entropy $H(t)=j\log2$. For independent readings $u,v,w$,
+\begin{equation}\label{eq:gauss}
+F[u,v]=F[u]+F[v],\qquad \pair{F[u,v]}{F[u,w]}=H(u),\qquad d(F[u,v],F[u,w])^2=H(v)+H(w)
+\end{equation}
+\mscite{Definition 3.21, p.~49}{2565-2577}, \mscite{Lemma 3.22, p.~50}{2588-2598}. \Ip{} So the geometry of these flags is a picture of information. For readings built from independent pieces, the pairing is the entropy they share, and revealing an independent digit $b$ moves the flag by $\sqrt{\log r}$.
+
+\subsection{The packing theorem}\label{sec:thmpacking}
+
+How many flags can lie at distance one from a common root $R$ and still be far from each other? Without a further condition there is no bound: over an infinite field, the lines in a plane give infinitely many flags at equal mutual distance \mscite{Section 4, p.~51}{2652-2657}. The further condition concerns the \emph{join} $J=\bigvee_iF_i$, the flag whose level spaces are spanned by the level spaces of all $F_i$.
+
+\begin{theorem}[Sharp packing, abridged]\label{thm:packing}
+Let $F_1,\dots,F_N$ be flags at distance one from a root $R$, all with centered scores, and suppose that there are independent copies $(R^j,F^j_i)$, $j=1,2,\dots$, of this configuration, in the precise sense of the cited definition. For weights $w=(w_j)$ let $R^*=\sum_jw_jR^j$, $F_i^*=\sum_jw_jF_i^j$ and $J=\bigvee_iF_i^*$. If
+\begin{equation}\label{eq:moment}
+\log\EE\,e^{J-R^*}\le\tfrac12\sum_jw_j^2+H
+\end{equation}
+for all finitely supported nonnegative weights, then there are $i\ne i'$ with $d(F_i,F_{i'})\le 2H/\log N$. \emph{\mscite{Definition 4.1, pp.~51--52}{2673-2702}, \mscite{Theorem 4.2, p.~52}{2703-2708}}
+\end{theorem}
+
+The term $\sum_jw_j^2/2$ is the log moment of a single Gaussian displacement of the same size. So \eqref{eq:moment} says that all $N$ flags together exceed the root by little more than one Gaussian step, the surplus being $H$. The constant $2$ in the conclusion is sharp. If all scores had a joint Gaussian law, a bound of this kind, with a square root, would follow from Sudakov's minoration \cite{Sudakov}; the point of the theorem is that no joint law of the $N$ endpoints is assumed \mscite{p.~53, with Theorem 4.2}{2771-2796}. The application uses a version that allows small errors and bounded weights \mscite{Theorem 4.4, p.~53}{2748-2754}.
+
+\subsection{Finding the pair}\label{sec:collision}
+
+Apply this to the $N=2^m$ vertices $i\in\{0,1\}^m$ of the cube, with $H=\max(1,\log|\Gamma|)$. As the root take the mean of the readings $(q_v(x)+z,\,b)$, and as endpoints the means of the readings $z_v(i)=q_v(x+bi)+z$, both divided by $\sqrt{\log r}$. The argument is short, and it is the heart of the upper bound \mscite{Theorem 22.2, pp.~530--531}{27292-27393}.
+
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Locally there is one Gaussian step.} At a place $v$, the pairs $(q_v(x)+z,b)$ and $(z_v(i),b)$ determine each other, by adding or subtracting $b\,q_v(i)$. So they give the same flag, and forgetting $b$ moves this common flag by a Gaussian displacement of variance one.
+\item \emph{Locally there are few flags.} The reading $z_v(i)$ depends on $i$ only through the label $q_v(i)\in\Gamma$. So at most $|\Gamma|$ different endpoints occur at $v$, although there are $2^m$ vertices. Adjoin them to the root one after the other. Since lengths of joins and meets satisfy $\ell(E\vee T)-\ell(T)=\ell(E)-\ell(E\wedge T)$, each new endpoint adds at most what it would add to the root alone. For the local join $J_v$, the local root $R_v$ and a Gaussian variable $G_B$ of variance $B=\sum w_j^2$ this gives, for every real $u$,
+\[
+\EE(J_v-R_v-u)_+\le|\Gamma|\;\EE(G_B-u)_+ .
+\]
+\item \emph{The bound survives averaging.} The mean $\Phi$ is monotone and averages traces, and the weights $\alpha_v$ add up to one. Hence the same inequality holds for the global join $J$ and root $R^*$. It does not matter that the coincidences among labels change from place to place, and the number of places does not enter. Integration against $e^u\,du$ gives $\log\EE\,e^{J-R^*}\le B/2+\log|\Gamma|$.
+\item \emph{Packing.} Theorem~\ref{thm:packing}, in its finite form, gives two vertices $i\neq i'$ whose normalized means are at distance at most $(2+10/P)H/(m\log2)$.
+\end{enumerate}
+
+A translation of $x$ carries the pair $(i,i')$ to the pair $(e,0)$ with $e=i-i'$, up to negligible boundary terms, and \eqref{eq:fourpoint} together with $\delta_0=0$ yields
+\begin{equation}\label{eq:collision}
+|\delta_e|\le\frac{(2+11/P)\,\max(1,\log|\Gamma|)\,\log r}{m\log 2}\le P^{-4}
+\end{equation}
+\mscite{Theorem 22.2, p.~528}{27184-27205}.
+
+\Ip{} The numbers explain the choice of the cube. The numerator is $O((\log P)^2)$, and $m$ is about $P^{100}$, so \eqref{eq:collision} has far more room than it needs. What limits $m$ from above is the period: the loss $m\log2$ in \eqref{eq:period} must stay small compared with $\log M$.

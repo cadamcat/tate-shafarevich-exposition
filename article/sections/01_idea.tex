@@ -1,0 +1,52 @@
+\section{The problem and the idea of the proof}\label{sec:idea}
+
+\subsection{Curves that look as if they had a rational point}\label{sec:curves}
+
+Selmer's equation $3x^3+4y^3+5z^3=0$ has a nonzero solution in real numbers and, for every prime $p$, in $p$-adic numbers. It has no nonzero solution in rational numbers \cite{Selmer}. So no sign condition and no congruence explains why there is no rational solution. For curves of genus one, a group measures how often this happens.
+
+Let $E$ be an elliptic curve over a number field $K$. A \emph{torsor} of $E$ is a curve $C$ over $K$ on which $E$ acts, and which over the algebraic closure $\Kbar$ becomes a copy of $E$ acting on itself by translation. As soon as $C$ has a $K$-rational point, it is isomorphic to $E$ over $K$. The torsors with a point over every completion $K_v$ of $K$ form an abelian group, the \emph{Tate--Shafarevich group} $\Sha(E/K)$ \cite{Shafarevich,TateICM}. Its zero element is $E$ itself, and its other elements are the torsors that have points everywhere locally and no $K$-rational point. Selmer's cubic represents an element of order three for its Jacobian. The definition is the same for an abelian variety $A$ of any dimension. Shafarevich and Tate conjectured that $\Sha(A/K)$ is always finite; see \cite[p.~95, problem~(a)]{Cassels} for elliptic curves and \cite[p.~420]{TateBSD} for abelian varieties.
+
+The conjecture matters because of the one general method for finding rational points, descent. Descent computes a finite group that contains $E(K)/nE(K)$, and the surplus is exactly the part of $\Sha(E/K)$ killed by $n$ (Section~\ref{sec:background}). If $\Sha(E/K)$ is finite, a high enough descent has no surplus coming from $\Sha$ any more, and the rank of $E(K)$ can be computed.
+
+In December 2026 OpenAI published a manuscript \cite{OAISha} with the following statement and a Lean formalization of it \cite{OAILean}.
+
+\begin{theorem}[OpenAI]\label{thm:main}
+For every number field $k$ and every abelian variety $A$ over $k$, the group $\Sha(A/k)$ is finite. \emph{\mscite{Theorem 1.1, p.~1}{19-20}} \Pc
+\end{theorem}
+
+\subsection{The idea in plain words}\label{sec:plain}
+
+Every element of $\Sha(A/k)$ has finite order, and for each $n$ only finitely many elements are killed by $n$; the second fact is the classical theorem of finite descent \cite{LangTate}. Therefore an infinite $\Sha(A/k)$ would contain elements of arbitrarily large order, and the whole problem is to rule out a class $\xi$ of enormous order $M$.
+
+Take such a class and look at its first multiples
+\[
+0,\ \xi,\ 2\xi,\ \dots,\ (n-1)\xi ,
+\]
+where $n$ is large but far smaller than $M$. Two different multiples differ by $j\xi$ with $0<j<n$, and this difference still has order at least $M/n$, which is enormous. The proof attaches to each multiple a point of a metric space. The points are \emph{filtrations}: a filtration of a vector space assigns a level to every vector, and two filtrations are close if they assign nearly the same levels. The proof then shows two things. \mscite{Section 1.3, p.~3}{128-151}
+
+\begin{itemize}
+\item \textbf{Crowding.} The filtration of a multiple is put together from one label at each place of an auxiliary number field above a prime $p$. The labels come from a finite set that is much smaller than $n$. This forces two of the $n$ filtrations to be very close to each other.
+\item \textbf{Repulsion.} If the difference of two multiples has enormous order, their filtrations are a definite distance apart. This holds for every pair.
+\end{itemize}
+
+For large $M$ the two statements contradict each other. The manuscript calls this a metric form of the pigeonhole principle \mscite{Section 1.3, p.~3}{128-132}. The metric form is necessary: at each single place the ordinary pigeonhole principle gives two multiples with the same label, but the pair depends on the place, and possibly no pair agrees at all places.
+
+Why does a large order push filtrations apart? The difference $j\xi$ is represented by a torsor $T$ of $A$. If $T$ had a point over an extension of $k$ of degree $d$, the order of $j\xi$ would divide $d$. So a torsor of enormous order has no point over any field of small degree, and equations of small degree on $T$ cannot have a common zero by accident. This leaves room to prescribe the behaviour of such equations at $p$ and at a second prime. The result is an algebraic point on $T$ of small height such that some of its conjugates reduce modulo $p$ to one point chosen in advance, and others to a second one. The two reductions differ by a known translation, and this translation can be seen in the metric.
+
+The proof never computes an $L$-function of $A$ and uses no assumption about the rank of $A(k)$ \mscite{p.~2, before Definition 1.2}{88-95}. \Ip{} In this respect it differs from all earlier finiteness theorems over number fields, which go through special values of $L$-functions or through Selmer groups of small rank (Section~\ref{sec:known}). And the obstruction to finiteness, a class of large order, is itself used to build the points that refute it.
+
+\subsection{Three layers, and what has been checked}\label{sec:layers}
+
+This article deals with three objects.
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{The manuscript} \cite{OAISha}, 606 pages, an ordinary mathematical text that claims a proof of Theorem~\ref{thm:main} and cites other work, including further OpenAI manuscripts. We describe the manuscript and do not judge it.
+\item \textbf{OpenAI's Lean development} \cite{OAILean}, whose theorem \leandecl{SAV.main} states Theorem~\ref{thm:main} for abelian varieties defined as group schemes. We report what its sources state; we did not audit OpenAI's library beyond building it as part of our port.
+\item \textbf{Our port} \cite{XuPort}, whose theorem \leandecl{Submission.solution} proves the formal statement that MathDB fixed for problem 355259: the Tate--Shafarevich group of every elliptic curve over every number field is finite. It derives this statement from \leandecl{SAV.main}. We built it in full, and MathDB's automatic verifier accepted it.
+\end{enumerate}
+
+The mathematics and the formal proof of the main theorem are OpenAI's. Our part is the bridge between two formal statements, which extends a comparison that OpenAI's library already contains (Section~\ref{sec:bridge}), and the transfer of OpenAI's proof to the environment and the source rules of MathDB's verifier (Section~\ref{sec:port}). We claim no new mathematical solution.
+
+\paragraph{Where a statement comes from.} Sections~\ref{sec:curves} and~\ref{sec:background} are classical. In Section~\ref{sec:plain} and in Sections~\ref{sec:outline}--\ref{sec:conclusion}, unmarked statements are the manuscript's claims. Citations of the form [M:~\dots] refer to it, with its page numbers; ``p.~5, with Figure 2'' means a passage on page 5 that contains or mentions Figure~2. In Sections~\ref{sec:statements}--\ref{sec:port}, unmarked statements are checked by us: against the Lean sources, in our own build, or by a check recorded in our repository \cite{XuPort}. Section~\ref{sec:status} says in each case what a statement rests on.
+
+A label marks a departure from these defaults. \emph{Paper claim}: asserted in an OpenAI manuscript. \emph{Stated in the Lean source}: read off from OpenAI's Lean files or their scope document, and not part of our build. \emph{Reported by MathDB}: taken from the page of problem 355259. \emph{Interpretation}: our own reading or remark. A label at the beginning of a sentence applies from there to the end of the paragraph or list item; a label at the end of a theorem or caption applies to all of it.

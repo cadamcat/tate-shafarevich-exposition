@@ -1,0 +1,147 @@
+\section{Outline of the proof}\label{sec:outline}
+
+From here to Section~\ref{sec:conclusion} we follow the manuscript.
+
+\subsection{Reduction}
+
+If finiteness fails for some abelian variety, then it fails for a geometrically simple, principally polarized abelian variety $A$ over some number field $k$, and then $\Sha(A/L)$ is infinite for every finite extension $L/k$ \mscite{Lemma 1.3, p.~3}{105-127}. The reasons are classical. Restriction to $L$ and isogenies have finite kernel on $\Sha$, and $\Sha$ commutes with products. Over a finite extension $A$ is isogenous to a product of geometrically simple factors, and each factor is isogenous to a principally polarized one \cite{Mumford}. So one may enlarge $k$ freely. Simplicity is needed for one step, Proposition~\ref{prop:index} below.
+
+Put $g=\dim A$ and suppose that $\Sha(A/k)$ is infinite. By \eqref{eq:descent} there are classes $\xi\in\Sha(A/k)$ of arbitrarily large order $M$.
+
+\subsection{A cube of multiples}\label{sec:cube}
+
+Choose a prime $p$ that splits completely in $k$, with $P=\log p\sim(\log M)^{1/102}$. Put $m=\lfloor P^{100}\rfloor$ and $n=2^m$, and write the multiples in binary: for $u\in\{0,1\}^m$ let
+\[
+\xi_u=\sum_{i=1}^m u_i2^{i-1}\xi .
+\]
+Let $T_i$ be a torsor of class $2^{i-1}\xi$. For two different vertices $u,u'$ of the cube, the difference $e=u-u'\in\{-1,0,1\}^m$ defines a torsor $T_e$ of class $c_e\xi$ with $c_e=\sum_ie_i2^{i-1}$ and $0<|c_e|<2^m$. Hence
+\begin{equation}\label{eq:period}
+\per(T_e)=\frac{M}{\gcd(M,c_e)}\ \ge\ \frac{M}{2^m}.
+\end{equation}
+The logarithm of the right side is $(1-o(1))\log M$: the loss $m\log2$ has order $P^{100}$, and $\log M$ has order $P^{102}$ \mscite{p.~5, with Figure 2}{203-239}. All $3^m-1$ torsors $T_e$ are treated at once, because one does not know in advance which pair of vertices will turn out to be close.
+
+Let $D$ be a power of two, bounded by a fixed power of $P$, and let $\Gamma=A[D]$. This group of order $D^{2g}$ is the supply of labels. On each $T_i$ choose an algebraic point $a_i$ of small height that reduces, at most places above $p$, to a chosen local point plus an element of $\Gamma$. This gives for every place $v\mid p$ of a common Galois field $K$ a homomorphism
+\[
+q_v\colon\ZZ^m\longrightarrow\Gamma ,
+\]
+and $q_v(u)$ is the label of $\xi_u$ at $v$. The places carry weights $\alpha_v=[K_v:\QQ_p]/[K:\QQ]$, which add up to one. The places where a reduction fails have total weight $O(P^{-100})$, and there the label is chosen arbitrarily \mscite{p.~6, with Proposition 2.24}{293-306}.
+
+\subsection{Two estimates that contradict each other}\label{sec:two}
+
+The labels are not compared directly. Let $x$, $z$, $b$ be independent and uniformly distributed, $x$ with coordinates in ${\{0,\dots,W-1\}}$, $z$ in $\Gamma$ and $b$ in ${\{0,\dots,r-1\}}$, where $W$ is a large and $r$ a small power of two. The \emph{reading} of a vector $e$ at $v$ is
+\begin{equation}\label{eq:reading}
+z_v(e)=q_v(x+be)+z=q_v(x)+z+b\,q_v(e).
+\end{equation}
+The digit $b$ decides how often $e$ is added. If $q_v(e)=0$, the digit has no effect at $v$. If one knows $x$ and $z$, the reading reveals $b\,q_v(e)$. \mscite{p.~6, with Figure 2}{303-313}
+
+To every reading $t$ the proof attaches a filtration $F[t]$ of one common space, and to a family of filtrations, one for each $v$, a mean filtration $\Phi$ (Sections~\ref{sec:flags} and~\ref{sec:mean}). Filtrations have a pairing $\pair{\cdot}{\cdot}$ and a distance $d$. Put
+\begin{equation}\label{eq:delta}
+Z_e=\Phi\bigl((F[z_v(e)])_{v\mid p}\bigr),\qquad
+\delta_e=\pair{Z_e}{F[x,z,b]}-\pair{Z_e}{F[x,z]}
+\end{equation}
+\mscite{Definition 1.6, p.~8}{389-393}. So $\delta_e$ measures how much better $Z_e$ correlates with the complete data $(x,z,b)$ than with $(x,z)$: it is what the mean filtration knows about the digit. Expanding squares gives
+\[
+2\delta_e=\log r+d(Z_e,F[x,z])^2-d(Z_e,F[x,z,b])^2 .
+\]
+For $e=0$ the readings do not contain $b$, and $\delta_0=0$. If $u$ and $u'$ have close filtrations, then so do $e=u-u'$ and $0$, and $\delta_e$ is small. The two halves of the proof are the inequalities \mscite{Equation (1.3), p.~8}{397-414}
+\begin{equation}\label{eq:contradiction}
+|\delta_e|\le P^{-4}\ \text{ for some }e\ne0,
+\qquad\qquad
+\delta_e\ge \frac{c_{A,k}}{P}\ \text{ for every }e\ne0 ,
+\end{equation}
+for the \emph{same} data, with a constant $c_{A,k}>0$ that does not depend on $M$ or $K$. As $M$ grows, $P$ grows, and the two inequalities become incompatible. Figure~\ref{fig:logic} shows how the parts fit together.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=4pt, fill=black!3},
+  arr/.style={-{Stealth[length=2mm]}, semithick}, node distance=6mm]
+\node[box, text width=11.2cm] (a) {$\Sha(A/k)$ infinite; finite descent gives $\xi$ of order $M\to\infty$; multiples $\xi_u$, $u\in\{0,1\}^m$; every difference has period at least $M/2^m$};
+\node[box, text width=5.3cm, below left=7mm and -5.2cm of a] (l1) {labels $q_v(u)\in\Gamma=A[D]$ from one point $a_i$ on each $T_i$};
+\node[box, text width=5.3cm, below right=7mm and -5.2cm of a] (r1) {for every $e\ne0$, $\tau\in\Gamma$: a point $H_{e,\tau}$ on $T_e$ of small height with two prescribed reductions};
+\node[box, text width=11.2cm, below=25mm of a] (s) {arithmetic square and mean filtration $\Phi$: one model, chosen before the pair is known};
+\node[box, text width=5.3cm, below left=6mm and -5.2cm of s] (l2) {packing: $|\delta_e|\le P^{-4}$ for some $e\neq0$};
+\node[box, text width=5.3cm, below right=6mm and -5.2cm of s] (r2) {repeated translations: $\delta_e\ge c_{A,k}/P$ for every $e\neq0$};
+\node[box, below=20mm of s] (c) {contradiction for large $P$};
+\draw[arr] (a.south -| l1) -- (l1);
+\draw[arr] (a.south -| r1) -- (r1);
+\draw[arr] (l1) -- (l1 |- s.north);
+\draw[arr] (r1) -- (r1 |- s.north);
+\draw[arr] (s.south -| l2) -- (l2);
+\draw[arr] (s.south -| r2) -- (r2);
+\draw[arr] (l2.south) |- (c.west);
+\draw[arr] (r2.south) |- (c.east);
+\end{tikzpicture}
+\caption{The logic of the proof. The large period enters on the right, in the construction of $H_{e,\tau}$. \Ip}\label{fig:logic}
+\end{figure}
+
+Table~\ref{tab:param} collects the parameters. The order of choice matters: first $A$, $k$ and the exponent $B$, then $M\to\infty$, and with it $p$. The auxiliary field $K$ is very large, and no estimate may depend on its degree.
+
+\begin{table}[ht]
+\centering\small
+\caption{Parameters, from \mscite{p.~38, with Proposition 2.4}{1951-1994}, \mscite{pp.~5--6, with Figure 2}{225-309}.}\label{tab:param}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Quantity & Role\\
+\midrule
+$M$, with $P=\log p\sim(\log M)^{1/102}$ & order of $\xi$; $p$ splits completely in $k$, and $\log p$ is the depth available at a reduction\\
+$m=\lfloor P^{100}\rfloor$ & dimension of the cube; there are $2^m$ multiples\\
+$D$, of size about $P^B$; $\Gamma=A[D]\cong(\ZZ/D)^{2g}$ & labels; $\log|\Gamma|=O(\log P)$\\
+$r$, with $\log r$ close to $0.01\,(\log P)/g$ & range of the digit $b$; a fixed number $k^*$ of digits in base $r$ describes an element of $\Gamma$\\
+$W\ge P^{30000}$ & range of the coordinates of $x$; boundary effects are negligible\\
+$f=P^{-2/5}$ & share of the conjugates of $H_{e,\tau}$ that must reduce to each of the two prescribed points\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The manuscript section by section}\label{sec:map}
+
+The manuscript has thirty sections in four parts \mscite{p.~15, with Section 2}{730-771}. Table~\ref{tab:map} gives the purpose and the main result of each. A reader who accepts the existence theorem in its Section~7 can go from there directly to its Section~21 \mscite{p.~129, with Section 21}{6695-6697}; Part~III, pages 166 to 515, proves that theorem.
+
+{\small
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.055\linewidth}>{\raggedright\arraybackslash}p{0.62\linewidth}>{\raggedright\arraybackslash}p{0.265\linewidth}@{}}
+\caption{Architecture of the manuscript.}\label{tab:map}\\
+\toprule
+\S & Content & Main result\\
+\midrule
+\endfirsthead
+\toprule
+\S & Content & Main result\\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\emph{Part I. Comparing multiples of a class}}\\
+2 & Points of small height on torsors whose conjugates meet two prescribed reductions; one field for all differences & \mscite{Proposition 2.4, p.~18}{899-925}, \mscite{Proposition 2.24, p.~40}{2056-2085}\\
+3 & Flags in lattices with a rank function; pairing, distance, Gaussian flags of readings & \mscite{Proposition 3.7, p.~44}{2299-2315}\\
+4 & Packing theorem: many flags near a common root, with a small join, contain a close pair & \mscite{Theorem 4.4, p.~53}{2748-2754}\\
+\multicolumn{3}{@{}l}{\emph{Part II. From local conditions to a global filtration}}\\
+5 & Sections of width $w$ under local conditions; the resulting filtration; bundles (``slots'') on which sections are evaluated & \mscite{Theorem 5.59, p.~95}{4905-4914}, \mscite{Theorem 5.73, p.~104}{5406-5418}\\
+6 & The filtration as a contracting function of the local data & \mscite{Theorem 6.3, p.~107}{5546-5567}\\
+7 & Existence theorem for the arithmetic square; its reduction to finitely many conditions at a time & \mscite{Theorem 7.2, pp.~128--129}{6614-6662}\\
+\multicolumn{3}{@{}l}{\emph{Part III. Constructing the arithmetic square}}\\
+8 & Simultaneous congruences for products with common factors & \mscite{Theorem 8.64, p.~223}{11478-11492}\\
+9 & Heights and entropies chosen compatibly for all expressions in the same inputs & \mscite{Theorem 9.27, p.~260}{13364-13370}\\
+10 & Passage from entropies to lengths in abelian categories & \mscite{Theorem 10.14, p.~280}{14367-14380}\\
+11 & Rank bounds for linear maps by random sampling & \mscite{Theorem 11.24, p.~316}{16220-16232}\\
+12 & Flags on a graph that vary little along edges; an obstruction to mixing & \mscite{Theorem 12.9, p.~338}{17355-17366}\\
+13 & Extraction of flags with Gaussian scores from distances on a graph & \mscite{Theorem 13.5, p.~350}{17974-17990}\\
+14 & Rank bounds for maps with common multipliers, all realized together & \mscite{Theorem 14.4, p.~391}{20103-20118}\\
+15 & Interpolation: when compatible restrictions come from one section & \mscite{Theorem 15.1, p.~399}{20492-20502}\\
+16 & Degree loss caused by a common local quotient & \mscite{Theorem 16.10, p.~441}{22676-22690}\\
+17 & Finite tests for invariance under integral matrices & \mscite{Theorem 17.15, p.~467}{24022-24032}\\
+18 & All degree bounds at once, by a minimax argument; passage to real parameters & \mscite{Theorem 18.10, p.~490}{25207-25218}\\
+19 & Cost of the local conditions at ramified primes, uniform in the field & \mscite{Theorem 19.4, p.~494}{25445-25452}\\
+20 & Proof of the existence theorem & \mscite{Section 20, p.~500}{25744-25755}\\
+\multicolumn{3}{@{}l}{\emph{Part IV. Bounding the order of a class}}\\
+21 & The mean filtration $\Phi$, compatible with independent blocks & \mscite{Theorem 21.3, p.~517}{26625-26662}\\
+22 & Upper bound for one $e$, by packing & \mscite{Theorem 22.2, p.~528}{27184-27205}\\
+23 & One model for all differences & \mscite{Proposition 23.4, p.~534}{27516-27528}\\
+24 & Taylor expansions at torsion points and at their translates & \mscite{Theorem 24.12, p.~543}{28000-28010}\\
+25 & Translations compared at the complex places & \mscite{Theorem 25.5, p.~547}{28194-28214}\\
+26 & Two reductions modulo $p$ become a translation of filtrations & \mscite{Proposition 26.3, p.~564}{29096-29122}\\
+27 & Counting common sections to bound the pairing & \mscite{Theorem 27.6, p.~582}{30044-30059}\\
+28 & Gain in the pairing from repeated translations & \mscite{Theorem 28.4, p.~591}{30529-30548}\\
+29 & Lower bound for every $e$ & \mscite{Theorem 29.1, p.~595}{30733-30741}\\
+30 & End of the proof, and consequences & \mscite{Section 30, pp.~599--600}{30964-30984}\\
+\bottomrule
+\end{longtable}}
